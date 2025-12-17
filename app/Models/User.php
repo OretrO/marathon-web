@@ -62,8 +62,8 @@ class User extends Authenticatable
         $avatar = $this->attributes['avatar'] ?? null;
 
         if (! $avatar) {
-            // valeur par défaut (même que la migration)
-            return env('APP_URL') . '/storage/images/no-profile-picture.png';
+            // valeur par défaut - utiliser asset pour être compatible avec tous les environnements
+            return asset('storage/images/no-profile-picture.png');
         }
 
         if (Str::startsWith($avatar, ['http://', 'https://'])) {
@@ -76,7 +76,7 @@ class User extends Authenticatable
         }
 
         // sinon on essaie d'appeler asset
-        return asset($avatar);
+        return asset('storage/' . $avatar);
     }
 
     /**
@@ -88,6 +88,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'avatar',
     ];
 
     /**
