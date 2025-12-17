@@ -199,4 +199,18 @@ class ArticleController extends Controller
 
         return redirect()->back()->with('success', "L'article a été {$status} avec succès.");
     }
+
+    public function storeComment(Request $request, Article $article)
+    {
+        $validated = $request->validate([
+            'contenu' => 'required|string|min:3|max:1000',
+        ]);
+
+        $article->avis()->create([
+            'contenu' => $validated['contenu'],
+            'user_id' => auth()->id(),
+        ]);
+
+        return redirect()->back()->with('success', 'Commentaire ajouté avec succès !');
+    }
 }
