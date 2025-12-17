@@ -37,13 +37,18 @@ Route::get('/home', function () {
 })->name("home");
 
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
-Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
+
+// création d'article
+Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create')->middleware('auth');
+Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store')->middleware('auth');
 
 // page 'mes articles' (mon espace) — utilise la vue articles.my-articles
-Route::get('/articles/mine', [ArticleController::class, 'myArticles'])->name('articles.mine')->middleware('auth');
+Route::get('/articles/my-articles', [ArticleController::class, 'myArticles'])->name('articles.my')->middleware('auth');
 
 // édition d'un article (seul le propriétaire connecté peut accéder)
 Route::get('/articles/{id}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
+
+Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
 Route::patch('/articles/{id}', [ArticleController::class, 'update'])->name('articles.update');
 
 

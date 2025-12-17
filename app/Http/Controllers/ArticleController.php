@@ -123,6 +123,67 @@ class ArticleController extends Controller
         return view('articles.show', compact('article'));
     }
 
+    public function edit($id)
+    {
+        $article = Article::findOrFail($id);
+
+        if (! auth()->check() || auth()->id() !== $article->user_id) {
+            abort(403);
+        }
+
+        $rythmes = Rythme::all();
+        $accessibilites = Accessibilite::all();
+        $conclusions = Conclusion::all();
+
+        return view('articles.edit', compact('article', 'rythmes', 'accessibilites', 'conclusions'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $article = Article::findOrFail($id);
+
+        if (! auth()->check() || auth()->id() !== $article->user_id) {
+            return redirect()->back()->with('error', 'Unauthorized');
+        }
+
+        $data = $request->validate([
+            'titre' => ['required', 'string', 'max:255'],
+            'resume' => ['required', 'string'],
+            'texte' => ['required', 'string'],
+            'rythme_id' => ['nullable', 'exists:rythmes,id'],
+            'accessibilite_id' => ['nullable', 'exists:accessibilites,id'],
+            'conclusion_id' => ['nullable', 'exists:conclusions,id'],
+            'en_ligne' => ['nullable', 'boolean'],
+            'image' => ['nullable', 'file', 'image', 'max:5120'], // max 5MB
+            'media' => ['nullable', 'file', 'mimetypes:audio/mpeg,audio/mp3,audio/*', 'max:10240'], // max 10MB
+            'image_url' => ['nullable', 'url'],
+            'media_url' => ['nullable', 'url'],
+        ]);
+
+        // Gérer l'image : upload ou URL
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('public/images');
+            $data['image'] = '/storage/' . substr($path, strlen('public/'));
+        } elseif (!empty($data['image_url'])) {
+            $data['image'] = $data['image_url'];
+        }
+
+        // Gérer le media : upload ou URL
+        if ($request->hasFile('media')) {
+            $path = $request->file('media')->store('public/media');
+            $data['media'] = '/storage/' . substr($path, strlen('public/'));
+        } elseif (!empty($data['media_url'])) {
+            $data['media'] = $data['media_url'];
+        }
+
+        // Assurer que en_ligne est renseigné (checkbox non cochée n'est pas present)
+        $data['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
+
+        $article->update($data);
+
+        return redirect()->route('articles.show', $article->id)->with('status', 'Article mis à jour');
+    }
+
     public function toggleStatus(Article $article)
     {
         // Vérifier que l'utilisateur est bien le propriétaire de l'article
