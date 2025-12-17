@@ -185,10 +185,12 @@
                     const articleId = this.dataset.articleId;
                     const nature = this.dataset.nature;
 
-                    console.log('Clic sur bouton:', { articleId, nature });
+                console.log('Clic sur bouton:', { articleId, nature });
 
-                    fetch(`/articles/${articleId}/like`, {
-                        method: 'POST',
+                const url = "{{ route('articles.like', ['article' => '__ARTICLE_ID__']) }}".replace('__ARTICLE_ID__', articleId);
+
+                fetch(url, {
+                    method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
                             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
