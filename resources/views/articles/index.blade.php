@@ -2,7 +2,12 @@
 
 @section('contenu')
     <div class="container">
-        <h1>Articles</h1>
+        <div class="articles-header">
+            <h1>Articles</h1>
+            @auth
+                <a href="{{ route('articles.create') }}" class="btn btn-primary">+ Créer un article</a>
+            @endauth
+        </div>
 
         <!-- Formulaire de recherche -->
         <div class="search-container">
