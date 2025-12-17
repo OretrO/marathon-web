@@ -53,28 +53,44 @@ class ArticleController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'titre' => 'required|string|max:255',
-            'resume' => 'required|string',
-            'texte' => 'required|string',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'media' => 'required|mimes:mp3,wav,ogg|max:20480',
-            'rythme_id' => 'required|exists:rythmes,id',
-            'accessibilite_id' => 'required|exists:accessibilites,id',
-            'conclusion_id' => 'required|exists:conclusions,id',
-        ]);
-
-        // Gérer l'action (publish ou draft)
+        // Récupérer l'action
         $action = $request->input('action', 'publish');
         $en_ligne = ($action === 'publish') ? 1 : 0;
 
-        // Uploader l'image
+        // Validation différente selon si c'est une publication ou un brouillon
+        if ($en_ligne) {
+            // Pour la publication, tous les champs sont obligatoires
+            $validated = $request->validate([
+                'titre' => 'required|string|max:255',
+                'resume' => 'required|string',
+                'texte' => 'required|string',
+                'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+                'media' => 'required|mimes:mp3,wav,ogg|max:20480',
+                'rythme_id' => 'required|exists:rythmes,id',
+                'accessibilite_id' => 'required|exists:accessibilites,id',
+                'conclusion_id' => 'required|exists:conclusions,id',
+            ]);
+        } else {
+            // Pour le brouillon, les champs sont optionnels
+            $validated = $request->validate([
+                'titre' => 'nullable|string|max:255',
+                'resume' => 'nullable|string',
+                'texte' => 'nullable|string',
+                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+                'media' => 'nullable|mimes:mp3,wav,ogg|max:20480',
+                'rythme_id' => 'nullable|exists:rythmes,id',
+                'accessibilite_id' => 'nullable|exists:accessibilites,id',
+                'conclusion_id' => 'nullable|exists:conclusions,id',
+            ]);
+        }
+
+        // Uploader l'image si elle existe
         if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->store('articles/images', 'public');
             $validated['image'] = '/storage/' . $imagePath;
         }
 
-        // Uploader le média
+        // Uploader le média si elle existe
         if ($request->hasFile('media')) {
             $mediaPath = $request->file('media')->store('articles/media', 'public');
             $validated['media'] = '/storage/' . $mediaPath;
