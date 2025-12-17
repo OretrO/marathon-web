@@ -44,6 +44,9 @@ Route::patch('/articles/{id}', [ArticleController::class, 'update'])->name('arti
 Route::patch('/articles/{article}/toggle-status', [ArticleController::class, 'toggleStatus'])
     ->name('articles.toggleStatus')
     ->middleware('auth');
+Route::post('/articles/{article}/commentaires', [ArticleController::class, 'storeComment'])
+    ->name('articles.storeComment')
+    ->middleware('auth');
 
 // Users
 Route::get('/users/{user}', [UserProfileController::class, 'show'])->name('users.show');
