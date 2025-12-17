@@ -164,15 +164,15 @@ class UserProfileController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'avatar' => ['nullable', 'file', 'image', 'max:5120'], // max 5MB pour upload
-            'avatar_url' => ['nullable', 'url', 'max:1024'], // URL si pas d'upload
+            'avatar' => ['nullable', 'file', 'image', 'max:5120'],
+            'avatar_url' => ['nullable', 'url', 'max:1024'],
         ]);
 
-        // Gérer l'avatar : upload ou URL
+
         if ($request->hasFile('avatar')) {
-            $path = $request->file('avatar')->store('public/images');
-            // store returns storage path like public/images/xxx
-            $avatarPath = '/storage/' . substr($path, strlen('public/'));
+            $path = $request->file('avatar')->store('images');
+
+            $avatarPath = '/storage/' . $path ;
             $user->avatar = $avatarPath;
         } elseif (!empty($data['avatar_url'])) {
             $user->avatar = $data['avatar_url'];
