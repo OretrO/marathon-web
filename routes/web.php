@@ -1,14 +1,11 @@
 <?php
 
-use App\Http\Controllers\UserProfileController;
-use App\Http\Controllers\ArticleController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('/', function () {
-    return view('welcome');
-})->name("accueil");
+Route::get('/', [AccueilController::class, 'index'])->name("accueil");
+Route::get('/article/{id}', [AccueilController::class, 'show'])->name("article.detail");
 
 Route::get('/contact', function () {
     return view('contact');
