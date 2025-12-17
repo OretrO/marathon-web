@@ -7,9 +7,16 @@
         <div class="navbar-menu">
             <a href="{{ route('accueil') }}" class="navbar-link">Accueil</a>
             <a href="{{ route('test-vite') }}" class="navbar-link">Test Vite</a>
-
-
+            <a href="{{ route('articles.index') }}" class="navbar-link">Article</a>
             @auth
+                <a href="{{ route('users.show', Auth::user()->id) }}" class="navbar-link">Profil</a>
+            @endauth
+
+
+
+
+
+        @auth
                 <div class="navbar-user">
                     <span class="navbar-username">{{ Auth::user()->name }}</span>
                     <form action="/logout" method="post" style="display: inline;">
