@@ -74,11 +74,8 @@
 
         @auth
             <div class="navbar-user">
+                <img src="{{ Auth::user()->avatar_url }}" alt="Avatar" class="navbar-avatar">
                 <span class="navbar-username">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: middle;">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
-                    </svg>
                     {{ Auth::user()->name }}
                 </span>
                 <form action="/logout" method="post" style="display: inline;">
@@ -129,6 +126,22 @@
 
 <style>
 /* Styles spécifiques navbar */
+.navbar-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
 .navbar-add-btn {
     background: var(--accent-orange, #ec510e) !important;
     border-radius: 4px !important;
