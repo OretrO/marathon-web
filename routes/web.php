@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\UserProfileController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -20,4 +21,5 @@ Route::get('/home', function () {
     return view('home');
 })->name("home");
 
-
+Route::get('/users/{user}', [UserProfileController::class, 'show'])->name('users.show');
+Route::patch('/users/{user}', [UserProfileController::class, 'update'])->name('users.update');
