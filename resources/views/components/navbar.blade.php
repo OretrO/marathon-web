@@ -122,7 +122,7 @@
 }
 
 .navbar-add-btn:hover {
-    background: var(--accent-orange-dark, #94340a) !important;
+    background: var(--accent-orange, #94340a) !important;
 }
 
 @media (max-width: 1024px) {
