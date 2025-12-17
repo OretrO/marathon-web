@@ -6,6 +6,7 @@ use App\Models\Article;
 use App\Models\Rythme;
 use App\Models\Accessibilite;
 use App\Models\Conclusion;
+use App\Notifications\NewArticlePublished;
 use Illuminate\Http\Request;
 
 class ArticleController extends Controller
@@ -14,14 +15,13 @@ class ArticleController extends Controller
     {
         $searchQuery = $request->input('query');
 
-        // Construction de la requête de base
+
         $articlesQuery = Article::query();
 
-        // Filtrer les articles actifs OU ceux de l'utilisateur connecté
+
         $articlesQuery->where(function($query) {
             $query->where('en_ligne', 1); // Articles actifs
 
-            // Si l'utilisateur est connecté, inclure aussi ses propres articles
             if (auth()->check()) {
                 $query->orWhere('user_id', auth()->id());
             }
@@ -98,6 +98,14 @@ class ArticleController extends Controller
 
         $article = Article::create($validated);
 
+        // Si l'article est publié, notifier les followers
+        if ($en_ligne && auth()->user()) {
+            $followers = auth()->user()->suiveurs;
+            foreach ($followers as $follower) {
+                $follower->notify(new NewArticlePublished($article));
+            }
+        }
+
         return redirect()
             ->route('articles.index')
             ->with('success', 'Article ' . ($en_ligne ? 'publié' : 'enregistré en brouillon') . ' avec succès!');
@@ -146,6 +154,8 @@ class ArticleController extends Controller
             return redirect()->back()->with('error', 'Unauthorized');
         }
 
+        $wasOffline = !$article->en_ligne;
+
         $data = $request->validate([
             'titre' => ['required', 'string', 'max:255'],
             'resume' => ['required', 'string'],
@@ -180,6 +190,14 @@ class ArticleController extends Controller
         $data['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
 
         $article->update($data);
+
+        // Si l'article vient d'être publié (passage de brouillon à publié)
+        if ($wasOffline && $data['en_ligne'] && auth()->user()) {
+            $followers = auth()->user()->suiveurs;
+            foreach ($followers as $follower) {
+                $follower->notify(new NewArticlePublished($article));
+            }
+        }
 
         return redirect()->route('articles.show', $article->id)->with('status', 'Article mis à jour');
     }

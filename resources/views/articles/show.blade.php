@@ -67,9 +67,7 @@
 
             <div class="article-content">
                 <div class="article-content markdown-body">
-                    <x-markdown>
-                        {!! $article->texte !!}
-                    </x-markdown>
+                    {!! nl2br(e($article->texte)) !!}
                 </div>
             </div>
 
