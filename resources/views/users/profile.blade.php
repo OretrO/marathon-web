@@ -22,7 +22,7 @@
         <ul>
             @foreach($articles['data'] as $a)
                 <li>
-                    <a href="/articles/{{ $a['slug'] ?? $a['id'] }}">{{ $a['title'] }}</a>
+                    <a href="{{ route('articles.show', $a['id']) }}">{{ $a['title'] }}</a>
                     <p>{{ $a['excerpt'] }}</p>
                     <small>{{ $a['published_at'] }}</small>
                 </li>
@@ -60,7 +60,7 @@
             <ul>
                 @foreach($liked_articles as $l)
                     <li>
-                        <a href="/articles/{{ $l['slug'] ?? $l['id'] }}">{{ $l['title'] }}</a>
+                        <a href="{{ route('articles.show', $l['id']) }}">{{ $l['title'] }}</a>
                         <p>{{ $l['excerpt'] }}</p>
                     </li>
                 @endforeach
@@ -107,7 +107,7 @@
 
                 <div>
                     <label for="avatar">Avatar (URL ou chemin)</label>
-                    <input id="avatar" name="avatar" value="{{ $user['avatar_url'] }}">
+                    <input id="avatar" name="avatar" value="{{ $user['avatar_raw'] ?? '' }}">
                 </div>
 
                 <div>
@@ -120,4 +120,3 @@
 
 </body>
 </html>
-

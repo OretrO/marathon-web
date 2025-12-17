@@ -6,6 +6,7 @@ use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\UserProfileController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Article;
 
 
@@ -37,18 +38,18 @@ Route::get('/home', function () {
 
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
 
-// Routes protégées pour la création et gestion d'articles
-Route::middleware('auth')->group(function () {
-    Route::get('/my-articles', [ArticleController::class, 'myArticles'])->name('articles.my');
-    Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create');
-    Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
-});
+// création d'article
+Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create')->middleware('auth');
+Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store')->middleware('auth');
 
-// Route avec paramètre doit être après les routes plus spécifiques
+// page 'mes articles' (mon espace) — utilise la vue articles.my-articles
+Route::get('/articles/my-articles', [ArticleController::class, 'myArticles'])->name('articles.my')->middleware('auth');
+
+// édition d'un article (seul le propriétaire connecté peut accéder)
+Route::get('/articles/{id}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
+
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
-Route::patch('/articles/{article}/toggle-status', [ArticleController::class, 'toggleStatus'])
-    ->middleware('auth')
-    ->name('articles.toggleStatus');
+Route::patch('/articles/{id}', [ArticleController::class, 'update'])->name('articles.update');
 
 
 Route::get('/users/{user}', [UserProfileController::class, 'show'])->name('users.show');

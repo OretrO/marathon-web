@@ -24,12 +24,15 @@
                     <div class="article-card">
                         @if ($article->image)
                             <div class="article-card-image">
-                                <img src="{{ $article->image }}" alt="{{ $article->titre }}" />
+                                @php
+                                    $imgSrc = (\Illuminate\Support\Str::startsWith($article->image, ['http://', 'https://'])) ? $article->image : asset($article->image);
+                                @endphp
+                                <img src="{{ $imgSrc }}" alt="{{ $article->titre }}" />
                             </div>
                         @endif
                         <div class="article-card-content">
                             <h3>{{ $article->titre }}</h3>
-                            <p class="article-resume">{{ Str::limit($article->resume, 100) }}</p>
+                            <p class="article-resume">{{ \Illuminate\Support\Str::limit($article->resume, 100) }}</p>
                             <div class="article-meta">
                                 <span class="status @if($article->en_ligne) published @else draft @endif">
                                     {{ $article->en_ligne ? 'Publié' : 'Brouillon' }}
@@ -38,6 +41,7 @@
                             </div>
                             <div class="article-actions">
                                 <a href="{{ route('articles.show', $article->id) }}" class="btn btn-small btn-primary">Voir</a>
+                                <a href="{{ route('articles.edit', $article->id) }}" class="btn btn-small btn-secondary">Modifier</a>
                             </div>
                         </div>
                     </div>
@@ -218,4 +222,3 @@
         }
     </style>
 @endsection
-
