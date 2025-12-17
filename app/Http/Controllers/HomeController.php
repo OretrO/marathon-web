@@ -17,17 +17,19 @@ class HomeController extends Controller
         // 1. Charger les compteurs
         $user->loadCount(['suiveurs', 'suivis']);
 
-        // 2. Récupérer les articles récents
-        $articles = Article::latest()->take(10)->get();
+        // 2. Récupérer les articles récents (Uniquement ceux en ligne !)
+        $articles = Article::where('en_ligne', true)
+            ->latest()
+            ->take(10)
+            ->get();
 
         // ------------------------------------------------------
         // 3. LOGIQUE DE RECOMMANDATION (Basée sur le RYTHME)
         // ------------------------------------------------------
 
-        // A. Trouver l'ID du rythme le plus utilisé par cet utilisateur
-        // On suppose que ta table 'articles' a une colonne 'rythme_id'
+        // A. Trouver l'ID du rythme favori (basé sur tous mes articles, même brouillons, c'est mes goûts)
         $favoriteRythmeId = Article::where('user_id', $user->id)
-            ->whereNotNull('rythme_id') // On ignore les articles sans rythme
+            ->whereNotNull('rythme_id')
             ->select('rythme_id', DB::raw('count(*) as total'))
             ->groupBy('rythme_id')
             ->orderByDesc('total')
@@ -38,24 +40,26 @@ class HomeController extends Controller
         $characteristicName = null;
 
         if ($favoriteRythmeId) {
-            // B. Récupérer le nom du rythme
             $rythmeObj = Rythme::find($favoriteRythmeId);
             $characteristicName = $rythmeObj ? $rythmeObj->texte : 'ce rythme';
 
-            // C. Trouver les users qui écrivent avec ce même rythme
+            // B. Trouver les users...
             $similarUsers = User::where('id', '!=', $user->id)
+                // ...qui ont publié au moins un article EN LIGNE avec ce rythme
                 ->whereHas('articles', function ($query) use ($favoriteRythmeId) {
-                    $query->where('rythme_id', $favoriteRythmeId);
+                    $query->where('rythme_id', $favoriteRythmeId)
+                        ->where('en_ligne', true);
                 })
+                // ...et on compte seulement leurs articles EN LIGNE pour les classer
                 ->withCount(['articles' => function ($query) use ($favoriteRythmeId) {
-                    // On compte combien d'articles ils ont avec ce rythme précis
-                    $query->where('rythme_id', $favoriteRythmeId);
+                    $query->where('rythme_id', $favoriteRythmeId)
+                        ->where('en_ligne', true);
                 }])
-                ->orderByDesc('articles_count') // Les "experts" de ce rythme en premier
+                ->orderByDesc('articles_count')
                 ->take(3)
                 ->get();
         } else {
-            // D. Fallback : Si l'user n'a pas encore écrit d'article avec un rythme
+            // Fallback : Profils populaires
             $similarUsers = User::where('id', '!=', $user->id)
                 ->withCount('suiveurs')
                 ->orderByDesc('suiveurs_count')
@@ -63,7 +67,6 @@ class HomeController extends Controller
                 ->get();
         }
 
-        // 4. On envoie tout à la vue
         return view('home', compact('user', 'articles', 'similarUsers', 'characteristicName'));
     }
 }
