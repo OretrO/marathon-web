@@ -4,6 +4,7 @@ use App\Http\Controllers\CharacteristicController;
 use App\Http\Controllers\AccueilController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\UserProfileController;
+use App\Http\Controllers\HomeController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
@@ -21,31 +22,21 @@ Route::get('/test-vite', function () {
     return view('test-vite');
 })->name("test-vite");
 
-Route::get('/home', function () {
-    $user = Auth::user();
+Route::get('/home', [HomeController::class, 'index'])
+    ->middleware('auth') // On protège la route ici
+    ->name("home");
 
-    if (!$user) {
-        return redirect()->route('login');
-    }
-
-    $user->loadCount(['suiveurs', 'suivis']);
-
-    $articles = Article::latest()->take(10)->get();
-
-    return view('home', compact('user', 'articles'));
-
-})->name("home");
-
+// Articles
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
 
 // création d'article
 Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create')->middleware('auth');
 Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store')->middleware('auth');
 
-// page 'mes articles' (mon espace) — utilise la vue articles.my-articles
+// page 'mes articles'
 Route::get('/articles/my-articles', [ArticleController::class, 'myArticles'])->name('articles.my')->middleware('auth');
 
-// édition d'un article (seul le propriétaire connecté peut accéder)
+// édition d'un article
 Route::get('/articles/{id}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
 
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
@@ -57,14 +48,15 @@ Route::post('/articles/{article}/commentaires', [ArticleController::class, 'stor
     ->name('articles.storeComment')
     ->middleware('auth');
 
-
+// Users
 Route::get('/users/{user}', [UserProfileController::class, 'show'])->name('users.show');
 Route::patch('/users/{user}', [UserProfileController::class, 'update'])->name('users.update');
 
 Route::post('/users/{user}/suivre', [UserProfileController::class, 'suivre'])
-    ->middleware('auth') // Sécurité : il faut être connecté
+    ->middleware('auth')
     ->name('users.follow');
-// caractéristiques: index et show
+
+// Caractéristiques
 Route::get('/rythmes', [CharacteristicController::class, 'indexRythmes'])->name('rythmes.index');
 Route::get('/rythmes/{rythme}', [CharacteristicController::class, 'byRythme'])->name('rythmes.show');
 
