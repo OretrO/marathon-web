@@ -122,4 +122,20 @@ class ArticleController extends Controller
 
         return view('articles.show', compact('article'));
     }
+
+    public function toggleStatus(Article $article)
+    {
+        // Vérifier que l'utilisateur est bien le propriétaire de l'article
+        if ($article->user_id !== auth()->id()) {
+            abort(403, 'Vous n\'êtes pas autorisé à modifier cet article.');
+        }
+
+        // Inverser le statut en_ligne
+        $article->en_ligne = !$article->en_ligne;
+        $article->save();
+
+        $status = $article->en_ligne ? 'activé' : 'désactivé';
+
+        return redirect()->back()->with('success', "L'article a été {$status} avec succès.");
+    }
 }

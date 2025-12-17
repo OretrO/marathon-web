@@ -46,6 +46,9 @@ Route::middleware('auth')->group(function () {
 
 // Route avec paramètre doit être après les routes plus spécifiques
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
+Route::patch('/articles/{article}/toggle-status', [ArticleController::class, 'toggleStatus'])
+    ->middleware('auth')
+    ->name('articles.toggleStatus');
 
 
 Route::get('/users/{user}', [UserProfileController::class, 'show'])->name('users.show');
