@@ -159,15 +159,27 @@ class UserProfileController extends Controller
         if (! auth()->check() || auth()->id() !== $user->id) {
             return $request->wantsJson()
                 ? response()->json(['message' => 'Forbidden'], 403)
-                : response()->json(['message' => 'Forbidden'], 403); // Redirection standard possible ici
+                : redirect()->back()->with('error', 'Vous n\'êtes pas autorisé à modifier ce profil.');
         }
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'avatar' => ['nullable', 'string', 'max:1024'], // on accepte une URL ou un chemin
+            'avatar' => ['nullable', 'file', 'image', 'max:5120'], // max 5MB pour upload
+            'avatar_url' => ['nullable', 'url', 'max:1024'], // URL si pas d'upload
         ]);
 
-        $user->fill($data);
+        // Gérer l'avatar : upload ou URL
+        if ($request->hasFile('avatar')) {
+            $path = $request->file('avatar')->store('public/images');
+            // store returns storage path like public/images/xxx
+            $avatarPath = '/storage/' . substr($path, strlen('public/'));
+            $user->avatar = $avatarPath;
+        } elseif (!empty($data['avatar_url'])) {
+            $user->avatar = $data['avatar_url'];
+        }
+
+        // Mettre à jour le nom
+        $user->name = $data['name'];
         $user->save();
 
         if ($request->wantsJson()) {
