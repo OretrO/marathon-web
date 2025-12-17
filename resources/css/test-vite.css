@@ -1,36 +1,191 @@
+/* ========== BLUES & BOY'S - TEST VITE STYLES ========== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+/* Font Face */
 @font-face {
     font-family: 'Shadow';
     font-style: normal;
     src: url("../fonts/Shadows_Into_Light_Two/ShadowsIntoLightTwo-Regular.ttf") format('truetype');
 }
 
+/* Base Styles */
 body {
     position: relative;
+    background: linear-gradient(135deg, #3d5a80 0%, #5a7faa 100%);
+    min-height: 100vh;
+    font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
+/* Logo Styling */
 .logo {
     position: absolute;
-    height: 100px;
-    right: 10px;
-    top: 10px
+    height: 120px;
+    right: 20px;
+    top: 20px;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    transition: transform 0.3s ease;
 }
 
+.logo:hover {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+/* Landing Image */
 .img-land {
     display: block;
     width: 60vw;
-    margin: 10px auto;
+    max-width: 800px;
+    margin: 20px auto;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
+.img-land:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+
+/* Typography */
 .shadow {
-    font-family: Shadow, serif;
+    font-family: 'Shadow', 'Playfair Display', serif;
+    color: #ffab40;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .redact {
     font-size: 48px;
-    font-family: 'Redacted Script', serif;
+    font-family: 'Redacted Script', 'Playfair Display', serif;
+    color: #1a237e;
 }
 
+/* Container */
 .container {
     max-width: 1024px;
-    margin: 10px auto;
+    margin: 20px auto;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Blues Theme Typography */
+.blues-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #1a237e;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.blues-title::after {
+    content: '♪';
+    position: absolute;
+    right: -40px;
+    top: 0;
+    color: #e65100;
+    opacity: 0.6;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Blues Subtitle */
+.blues-subtitle {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 1.25rem;
+    color: #3949ab;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Blues Button */
+.blues-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #e65100 0%, #ff6d00 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(230, 81, 0, 0.35);
+    text-decoration: none;
+}
+
+.blues-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(230, 81, 0, 0.45);
+}
+
+/* Blues Card */
+.blues-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid #e65100;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blues-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Musical Notes Decoration */
+.music-decoration {
+    position: fixed;
+    pointer-events: none;
+    opacity: 0.1;
+    font-size: 4rem;
+    color: #1a237e;
+    z-index: -1;
+}
+
+.music-decoration.note-1 { top: 10%; left: 5%; animation: float 6s ease-in-out infinite; }
+.music-decoration.note-2 { top: 30%; right: 8%; animation: float 6s ease-in-out infinite 1s; }
+.music-decoration.note-3 { bottom: 20%; left: 10%; animation: float 6s ease-in-out infinite 2s; }
+.music-decoration.note-4 { bottom: 40%; right: 5%; animation: float 6s ease-in-out infinite 3s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .logo {
+        height: 80px;
+        right: 10px;
+        top: 10px;
+    }
+
+    .img-land {
+        width: 90vw;
+    }
+
+    .container {
+        margin: 10px;
+        padding: 1.5rem;
+    }
+
+    .blues-title {
+        font-size: 2rem;
+    }
+
+    .blues-title::after {
+        display: none;
+    }
 }
