@@ -35,14 +35,19 @@ Route::get('/home', function () {
 
 })->name("home");
 
-// Routes Articles
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
 
-// Routes Users (Profil & Update)
+
 Route::get('/users/{user}', [UserProfileController::class, 'show'])->name('users.show');
 Route::patch('/users/{user}', [UserProfileController::class, 'update'])->name('users.update');
 
 Route::post('/users/{user}/suivre', [UserProfileController::class, 'suivre'])
     ->middleware('auth') // Sécurité : il faut être connecté
     ->name('users.follow');
+// caractéristiques: index et show
+Route::get('/rythmes', [CharacteristicController::class, 'indexRythmes'])->name('rythmes.index');
+Route::get('/rythmes/{rythme}', [CharacteristicController::class, 'byRythme'])->name('rythmes.show');
+
+Route::get('/accessibilites', [CharacteristicController::class, 'indexAccessibilites'])->name('accessibilites.index');
+Route::get('/accessibilites/{accessibilite}', [CharacteristicController::class, 'byAccessibilite'])->name('accessibilites.show');

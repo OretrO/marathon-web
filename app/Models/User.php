@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 
 class User extends Authenticatable
 {
@@ -44,6 +45,35 @@ class User extends Authenticatable
         return $this->belongsToMany(Rythme::class); // Exemple
     }
 
+
+    /**
+     * Retourne une URL normalisée pour l'avatar :
+     * - si avatar commence par http/https -> on renvoie tel quel
+     * - si avatar est un chemin relatif (/storage/...) -> asset()
+     * - sinon, renvoie l'avatar (fallback)
+     * - si aucun avatar, renvoie l'image par défaut stockée en public
+     */
+    public function getAvatarUrlAttribute()
+    {
+        $avatar = $this->attributes['avatar'] ?? null;
+
+        if (! $avatar) {
+            // valeur par défaut (même que la migration)
+            return env('APP_URL') . '/storage/images/no-profile-picture.png';
+        }
+
+        if (Str::startsWith($avatar, ['http://', 'https://'])) {
+            return $avatar;
+        }
+
+        // si c'est déjà un chemin absolu commençant par '/', on le considère comme asset
+        if (Str::startsWith($avatar, ['/'])) {
+            return asset($avatar);
+        }
+
+        // sinon on essaie d'appeler asset
+        return asset($avatar);
+    }
 
     /**
      * The attributes that are mass assignable.
