@@ -9,6 +9,24 @@ use Illuminate\Support\Str;
 
 class CharacteristicController extends Controller
 {
+    public function indexRythmes(Request $request)
+    {
+        $rythmes = Rythme::orderBy('texte')->get();
+        if ($request->wantsJson()) {
+            return response()->json(['rythmes' => $rythmes]);
+        }
+        return view('characteristics.index', ['type' => 'rythme', 'items' => $rythmes]);
+    }
+
+    public function indexAccessibilites(Request $request)
+    {
+        $items = Accessibilite::orderBy('texte')->get();
+        if ($request->wantsJson()) {
+            return response()->json(['accessibilites' => $items]);
+        }
+        return view('characteristics.index', ['type' => 'accessibilite', 'items' => $items]);
+    }
+
     /**
      * Retourne la liste paginée des articles associés à un rythme (publics uniquement).
      */
@@ -30,7 +48,7 @@ class CharacteristicController extends Controller
             ];
         })->toArray();
 
-        return response()->json([
+        $response = [
             'characteristic' => [
                 'type' => 'rythme',
                 'id' => $rythme->id,
@@ -45,7 +63,13 @@ class CharacteristicController extends Controller
                     'last_page' => $articles->lastPage(),
                 ],
             ],
-        ]);
+        ];
+
+        if ($request->wantsJson()) {
+            return response()->json($response);
+        }
+
+        return view('characteristics.show', $response);
     }
 
     /**
@@ -69,7 +93,7 @@ class CharacteristicController extends Controller
             ];
         })->toArray();
 
-        return response()->json([
+        $response = [
             'characteristic' => [
                 'type' => 'accessibilite',
                 'id' => $accessibilite->id,
@@ -84,7 +108,12 @@ class CharacteristicController extends Controller
                     'last_page' => $articles->lastPage(),
                 ],
             ],
-        ]);
+        ];
+
+        if ($request->wantsJson()) {
+            return response()->json($response);
+        }
+
+        return view('characteristics.show', $response);
     }
 }
-
