@@ -189,7 +189,7 @@
                         </div>
                     @endif
                     
-                    <form method="POST" action="{{ route('users.update', $user['id']) }}" class="profile-form">
+                    <form method="POST" action="{{ route('users.update', $user['id']) }}" class="profile-form" enctype="multipart/form-data">
                         @csrf
                         @method('PATCH')
 
@@ -201,7 +201,7 @@
                                 </svg>
                                 Nom
                             </label>
-                            <input type="text" id="name" name="name" value="{{ $user['name'] }}" class="form-control">
+                            <input type="text" id="name" name="name" value="{{ $user['name'] }}" class="form-control" required>
                         </div>
 
                         <div class="form-group">
@@ -211,9 +211,27 @@
                                     <circle cx="8.5" cy="8.5" r="1.5"></circle>
                                     <polyline points="21 15 16 10 5 21"></polyline>
                                 </svg>
-                                Avatar (URL ou chemin)
+                                Avatar (Fichier image)
                             </label>
-                            <input type="text" id="avatar" name="avatar" value="{{ $user['avatar_raw'] ?? '' }}" class="form-control" placeholder="https://exemple.com/avatar.jpg">
+                            <input type="file" id="avatar" name="avatar" class="form-control" accept="image/*">
+                            @if(!empty($user['avatar_url']))
+                                <div style="margin-top: 10px;">
+                                    <img src="{{ $user['avatar_url'] }}" alt="Avatar actuel" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
+                                    <small style="display: block; margin-top: 5px; color: var(--text-muted);">Avatar actuel</small>
+                                </div>
+                            @endif
+                        </div>
+
+                        <div class="form-group">
+                            <label for="avatar_url">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                </svg>
+                                Ou URL d'avatar
+                            </label>
+                            <input type="url" id="avatar_url" name="avatar_url" class="form-control" placeholder="https://exemple.com/avatar.jpg">
+                            <small style="color: var(--text-muted);">Si vous téléchargez un fichier, l'URL sera ignorée</small>
                         </div>
 
                         <button type="submit" class="btn btn-primary">
