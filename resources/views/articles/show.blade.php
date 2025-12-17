@@ -77,6 +77,35 @@
             <div class="article-comments">
                 <h2>Commentaires ({{ $article->avis->count() }})</h2>
 
+                <!-- Formulaire d'ajout de commentaire -->
+                @auth
+                    <div class="comment-form-container">
+                        <h3>Ajouter un commentaire</h3>
+                        <form action="{{ route('articles.storeComment', $article->id) }}" method="POST" class="comment-form">
+                            @csrf
+                            <div class="form-group">
+                                <textarea
+                                    name="contenu"
+                                    id="contenu"
+                                    rows="4"
+                                    placeholder="Écrivez votre commentaire ici..."
+                                    required
+                                    class="form-control @error('contenu') is-invalid @enderror"
+                                >{{ old('contenu') }}</textarea>
+
+                                @error('contenu')
+                                    <div class="error-message">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <button type="submit" class="btn btn-primary">Publier le commentaire</button>
+                        </form>
+                    </div>
+                @else
+                    <div class="comment-login-message">
+                        <p>Vous devez être <a href="{{ route('login') }}">connecté</a> pour laisser un commentaire.</p>
+                    </div>
+                @endauth
+
                 @if($article->avis->count() > 0)
                     <div class="comments-list">
                         @foreach($article->avis as $avis)
