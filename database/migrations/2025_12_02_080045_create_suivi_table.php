@@ -14,8 +14,13 @@ return new class extends Migration
         Schema::create('suivis', function (Blueprint $table) {
             $table->unsignedBigInteger('suiveur_id');
             $table->unsignedBigInteger('suivi_id');
-            $table->foreign('suiveur_id')->references('id')->on('users');
-            $table->foreign('suivi_id')->references('id')->on('users');
+
+            // Création des clés étrangères avec suppression en cascade
+            $table->foreign('suiveur_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('suivi_id')->references('id')->on('users')->onDelete('cascade');
+
+            // Empêche les doublons (ex: User 1 ne peut pas suivre User 2 deux fois)
+            $table->primary(['suiveur_id', 'suivi_id']);
         });
     }
 
