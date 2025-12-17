@@ -107,7 +107,7 @@
 
                     <div>
                         <label for="avatar">Avatar (URL ou chemin)</label>
-                        <input id="avatar" name="avatar" value="{{ $user['avatar_url'] }}">
+                        <input id="avatar" name="avatar" value="{{ $user['avatar_raw'] ?? '' }}">
                     </div>
 
                     <div>
@@ -120,4 +120,3 @@
 
 </body>
 </html>
-

@@ -42,7 +42,8 @@ class UserProfileController extends Controller
             'user' => [
                 'id' => $user->id,
                 'name' => $user->name,
-                'avatar_url' => $user->avatar ?? null,
+                'avatar_url' => $user->avatar_url,
+                'avatar_raw' => $user->getAttribute('avatar') ?? '',
                 'followers_count' => $followersCount,
                 'following_count' => $followingCount,
             ],
@@ -86,7 +87,7 @@ class UserProfileController extends Controller
                 return [
                     'id' => $u->id,
                     'name' => $u->name,
-                    'avatar_url' => $u->avatar ?? null,
+                    'avatar_url' => $u->avatar_url,
                 ];
             })->toArray();
 
@@ -132,7 +133,7 @@ class UserProfileController extends Controller
                 'user' => [
                     'id' => $user->id,
                     'name' => $user->name,
-                    'avatar_url' => $user->avatar ?? null,
+                    'avatar_url' => $user->avatar_url,
                 ],
             ]);
         }
