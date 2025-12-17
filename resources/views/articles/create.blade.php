@@ -14,7 +14,7 @@
             </div>
         @endif
 
-        <form action="{{ route('articles.store') }}" method="POST" enctype="multipart/form-data" class="article-form">
+        <form action="{{ route('articles.store') }}" method="POST" enctype="multipart/form-data" class="article-form" id="articleForm">
             @csrf
 
             <!-- Titre -->
@@ -26,7 +26,6 @@
                     name="titre"
                     class="form-control @error('titre') is-invalid @enderror"
                     value="{{ old('titre') }}"
-                    required
                 >
                 @error('titre')
                     <span class="error-message">{{ $message }}</span>
@@ -41,7 +40,6 @@
                     name="resume"
                     class="form-control @error('resume') is-invalid @enderror"
                     rows="3"
-                    required
                 >{{ old('resume') }}</textarea>
                 @error('resume')
                     <span class="error-message">{{ $message }}</span>
@@ -56,7 +54,6 @@
                     name="texte"
                     class="form-control @error('texte') is-invalid @enderror"
                     rows="8"
-                    required
                 >{{ old('texte') }}</textarea>
                 @error('texte')
                     <span class="error-message">{{ $message }}</span>
@@ -72,7 +69,6 @@
                     name="image"
                     class="form-control @error('image') is-invalid @enderror"
                     accept="image/*"
-                    required
                 >
                 @error('image')
                     <span class="error-message">{{ $message }}</span>
@@ -88,7 +84,6 @@
                     name="media"
                     class="form-control @error('media') is-invalid @enderror"
                     accept="audio/*"
-                    required
                 >
                 @error('media')
                     <span class="error-message">{{ $message }}</span>
@@ -102,7 +97,6 @@
                     id="rythme_id"
                     name="rythme_id"
                     class="form-control @error('rythme_id') is-invalid @enderror"
-                    required
                 >
                     <option value="">-- Sélectionner un rythme --</option>
                     @foreach ($rythmes as $rythme)
@@ -123,7 +117,6 @@
                     id="accessibilite_id"
                     name="accessibilite_id"
                     class="form-control @error('accessibilite_id') is-invalid @enderror"
-                    required
                 >
                     <option value="">-- Sélectionner une accessibilité --</option>
                     @foreach ($accessibilites as $accessibilite)
@@ -144,7 +137,6 @@
                     id="conclusion_id"
                     name="conclusion_id"
                     class="form-control @error('conclusion_id') is-invalid @enderror"
-                    required
                 >
                     <option value="">-- Sélectionner une conclusion --</option>
                     @foreach ($conclusions as $conclusion)
@@ -161,30 +153,12 @@
             <!-- Boutons -->
             <div class="form-actions">
                 <button type="submit" name="action" value="publish" class="btn btn-primary">Publier</button>
-                <button type="submit" name="action" value="draft" class="btn btn-secondary" onclick="return validateForm()">Garder en brouillon</button>
+                <button type="submit" name="action" value="draft" class="btn btn-secondary" formnovalidate>Garder en brouillon</button>
                 <a href="{{ route('articles.index') }}" class="btn btn-tertiary">Annuler</a>
             </div>
         </form>
     </div>
 
-    <script>
-        function validateForm() {
-            const titre = document.getElementById('titre').value.trim();
-            const resume = document.getElementById('resume').value.trim();
-            const texte = document.getElementById('texte').value.trim();
-            const image = document.getElementById('image').files.length;
-            const media = document.getElementById('media').files.length;
-            const rythmeId = document.getElementById('rythme_id').value;
-            const accessibiliteId = document.getElementById('accessibilite_id').value;
-            const conclusionId = document.getElementById('conclusion_id').value;
-
-            if (!titre || !resume || !texte || !image || !media || !rythmeId || !accessibiliteId || !conclusionId) {
-                alert('Veuillez remplir tous les champs obligatoires avant de garder en brouillon.');
-                return false;
-            }
-            return true;
-        }
-    </script>
 
     <style>
         .create-article-container {
