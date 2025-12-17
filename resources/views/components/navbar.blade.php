@@ -78,7 +78,7 @@
                 <span class="navbar-username">
                     {{ Auth::user()->name }}
                 </span>
-                <form action="/logout" method="post" style="display: inline;">
+                <form action="{{ route('logout') }}" method="post" style="display: inline;">
                     @csrf
                     <button type="submit" class="navbar-link navbar-logout">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -92,7 +92,7 @@
             </div>
         @else
             <div class="navbar-auth">
-                <a href="/login" class="navbar-link">
+                <a href="{{ route('login') }}" class="navbar-link">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
                         <polyline points="10 17 15 12 10 7"></polyline>
@@ -100,7 +100,7 @@
                     </svg>
                     Connexion
                 </a>
-                <a href="/register" class="navbar-link navbar-register">
+                <a href="{{ route('register') }}" class="navbar-link navbar-register">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                         <circle cx="8.5" cy="7" r="4"></circle>
