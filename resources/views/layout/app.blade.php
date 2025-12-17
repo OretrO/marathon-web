@@ -5,13 +5,14 @@
     <title>{{isset($title) ? $title : "Page en cours"}}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-@vite(["resources/css/normalize.css", 'resources/css/app.css', 'resources/js/app.js'])
+@vite(["resources/css/normalize.css", 'resources/css/app.css', 'resources/css/articles.css', 'resources/js/app.js'])
 </head>
 <body>
 <header>Ma super application</header>
 <nav>
     <a href="{{route('accueil')}}">Accueil</a>
     <a href="{{route('test-vite')}}">Test Vite</a>
+    <a href ="{{route('articles.index')}}">Articles</a>
     <a href="#">Contact</a>
 
     @auth
