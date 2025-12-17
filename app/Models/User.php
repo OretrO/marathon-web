@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
+use App\Models\Article;
 
 class User extends Authenticatable
 {
@@ -44,7 +45,10 @@ class User extends Authenticatable
     public function rythmes() {
         return $this->belongsToMany(Rythme::class); // Exemple
     }
-
+    public function articles()
+    {
+        return $this->hasMany(Article::class);
+    }
 
     /**
      * Retourne une URL normalisée pour l'avatar :
