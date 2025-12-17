@@ -38,6 +38,10 @@ Route::get('/home', function () {
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
 
+// édition d'un article (seul le propriétaire connecté peut accéder)
+Route::get('/articles/{id}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
+Route::patch('/articles/{id}', [ArticleController::class, 'update'])->name('articles.update');
+
 
 Route::get('/users/{user}', [UserProfileController::class, 'show'])->name('users.show');
 Route::patch('/users/{user}', [UserProfileController::class, 'update'])->name('users.update');
