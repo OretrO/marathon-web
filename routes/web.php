@@ -6,9 +6,8 @@ use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\UserProfileController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AccueilController;
-use App\Http\Controllers\ArticleController;
-use App\Http\Controllers\UserProfileController;
+use App\Models\Article;
+
 
 Route::get('/', [AccueilController::class, 'index'])->name("accueil");
 Route::get('/article/{id}', [AccueilController::class, 'show'])->name("article.detail");
@@ -22,7 +21,18 @@ Route::get('/test-vite', function () {
 })->name("test-vite");
 
 Route::get('/home', function () {
-    return view('home');
+    $user = Auth::user();
+
+    if (!$user) {
+        return redirect()->route('login');
+    }
+
+    $user->loadCount(['suiveurs', 'suivis']);
+
+    $articles = Article::latest()->take(10)->get();
+
+    return view('home', compact('user', 'articles'));
+
 })->name("home");
 
 // Routes Articles
