@@ -30,7 +30,7 @@
                 </div>
             @endif
 
-            <form action="{{ route('login') }}" method="post" class="auth-form">
+            <form action="{{ route('login') }}" method="post" class="auth-form" autocomplete="off">
                 @csrf
 
                 <div class="form-group">
@@ -41,7 +41,7 @@
                         </svg>
                         Email
                     </label>
-                    <input type="email" id="email" name="email" required placeholder="votre@email.com" value="{{ old('email') }}"/>
+                    <input type="email" id="email" name="email" required placeholder="votre@email.com" value="{{ old('email') }}" autocomplete="off"/>
                 </div>
 
                 <div class="form-group">
@@ -52,7 +52,7 @@
                         </svg>
                         Mot de passe
                     </label>
-                    <input type="password" id="password" name="password" required placeholder="••••••••"/>
+                    <input type="password" id="password" name="password" required placeholder="••••••••" autocomplete="new-password"/>
                 </div>
 
                 <div class="form-group checkbox">
