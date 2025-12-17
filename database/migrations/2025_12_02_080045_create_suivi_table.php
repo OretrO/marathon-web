@@ -12,6 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('suivis', function (Blueprint $table) {
+            // Optionnel : $table->id(); // Pas nécessaire si on utilise une clé primaire composite
             $table->unsignedBigInteger('suiveur_id');
             $table->unsignedBigInteger('suivi_id');
 

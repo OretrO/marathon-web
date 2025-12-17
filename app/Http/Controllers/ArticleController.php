@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\Rythme;
+use App\Models\Accessibilite;
+use App\Models\Conclusion;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -40,6 +43,74 @@ class ArticleController extends Controller
         return view('articles.index', compact('articles', 'searchQuery'));
     }
 
+    public function create()
+    {
+        $rythmes = Rythme::all();
+        $accessibilites = Accessibilite::all();
+        $conclusions = Conclusion::all();
+
+        return view('articles.create', compact('rythmes', 'accessibilites', 'conclusions'));
+    }
+
+    public function store(Request $request)
+    {
+        $en_ligne = $request->input('action') === 'publish';
+
+        if ($en_ligne) {
+            $validated = $request->validate([
+                'titre' => 'required|string|max:255',
+                'resume' => 'required|string',
+                'texte' => 'required|string',
+                'rythme_id' => 'required|exists:rythmes,id',
+                'accessibilite_id' => 'required|exists:accessibilites,id',
+                'conclusion_id' => 'required|exists:conclusions,id',
+                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+                'media' => 'nullable|mimes:mp3,wav,ogg|max:10240',
+            ]);
+        } else {
+            $validated = $request->validate([
+                'titre' => 'required|string|max:255',
+                'resume' => 'nullable|string',
+                'texte' => 'nullable|string',
+                'rythme_id' => 'nullable|exists:rythmes,id',
+                'accessibilite_id' => 'nullable|exists:accessibilites,id',
+                'conclusion_id' => 'nullable|exists:conclusions,id',
+                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+                'media' => 'nullable|mimes:mp3,wav,ogg|max:10240',
+            ]);
+
+            // Remplacer les null par des chaînes vides
+            $validated['resume'] = $validated['resume'] ?? '';
+            $validated['texte'] = $validated['texte'] ?? '';
+            $validated['image'] = $validated['image'] ?? '';
+            $validated['media'] = $validated['media'] ?? '';
+
+            // Utiliser l'ID 1 par défaut pour les relations
+            $validated['rythme_id'] = $validated['rythme_id'] ?? 1;
+            $validated['accessibilite_id'] = $validated['accessibilite_id'] ?? 1;
+            $validated['conclusion_id'] = $validated['conclusion_id'] ?? 1;
+        }
+
+
+        // Ajouter l'utilisateur et le statut
+        $validated['user_id'] = auth()->id();
+        $validated['en_ligne'] = $en_ligne;
+        $validated['nb_vues'] = 0;
+
+        $article = Article::create($validated);
+
+        return redirect()
+            ->route('articles.index')
+            ->with('success', 'Article ' . ($en_ligne ? 'publié' : 'enregistré en brouillon') . ' avec succès!');
+    }
+
+
+    public function myArticles()
+    {
+        $articles = Article::where('user_id', auth()->id())->orderBy('created_at', 'desc')->get();
+        return view('articles.my-articles', compact('articles'));
+    }
+
     public function show($id)
     {
         $article = Article::findOrFail($id);
@@ -47,6 +118,8 @@ class ArticleController extends Controller
         if (!$article->en_ligne && (!auth()->check() || $article->user_id !== auth()->id())) {
             abort(403, 'Vous n\'avez pas accès à cet article.');
         }
+
+        $article->increment('nb_vues');
 
         return view('articles.show', compact('article'));
     }
