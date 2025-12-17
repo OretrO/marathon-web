@@ -36,6 +36,15 @@ Route::get('/home', function () {
 })->name("home");
 
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
+
+// Routes protégées pour la création et gestion d'articles
+Route::middleware('auth')->group(function () {
+    Route::get('/my-articles', [ArticleController::class, 'myArticles'])->name('articles.my');
+    Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create');
+    Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
+});
+
+// Route avec paramètre doit être après les routes plus spécifiques
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
 
 
