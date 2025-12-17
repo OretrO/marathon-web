@@ -24,13 +24,26 @@ class User extends Authenticatable
         return $this->belongsToMany(Article::class, 'likes');
     }
 
+    // "Les gens que JE suis"
     public function suivis() {
         return $this->belongsToMany(User::class, 'suivis', 'suiveur_id', 'suivi_id');
     }
 
+    // "Les gens qui ME suivent"
     public function suiveurs() {
         return $this->belongsToMany(User::class, 'suivis', 'suivi_id', 'suiveur_id');
     }
+
+    // Helper pour vérifier si l'utilisateur connecté suit déjà ce profil
+    public function estSuiviPar($user_id) {
+        return $this->suiveurs()->where('suiveur_id', $user_id)->exists();
+    }
+
+    // Supposons qu'on a ces relations pour les goûts
+    public function rythmes() {
+        return $this->belongsToMany(Rythme::class); // Exemple
+    }
+
 
     /**
      * The attributes that are mass assignable.
