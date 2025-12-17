@@ -23,9 +23,6 @@ class UserProfileController extends Controller
         $followingCount = $user->suivis()->count();
 
         // 2. Chargement des Préférences (Rythmes et Ambiances)
-        // On suppose que les relations 'rythmes' et 'ambiances' existent dans le modèle User
-        $rythmes = $user->rythmes->map(fn($t) => ['id' => $t->id, 'nom' => $t->nom])->toArray();
-        $ambiances = $user->ambiances->map(fn($t) => ['id' => $t->id, 'nom' => $t->nom])->toArray();
 
         // Articles publiés (votre code existant)
         $articlesQuery = $user->mesArticles()->where('en_ligne', true)->orderByDesc('created_at');
@@ -65,10 +62,7 @@ class UserProfileController extends Controller
                 'following_count' => $followingCount,
                 'is_followed_by_me' => $isFollowedByMe, // Important pour le bouton UI
             ],
-            'preferences' => [
-                'rythmes' => $rythmes,
-                'ambiances' => $ambiances,
-            ],
+
             'liked_articles' => $likedArticles, // Disponible pour tous maintenant
             'articles' => [
                 'data' => $publishedItems,
