@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ArticleController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -19,5 +20,8 @@ Route::get('/test-vite', function () {
 Route::get('/home', function () {
     return view('home');
 })->name("home");
+
+Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
+Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
 
 
