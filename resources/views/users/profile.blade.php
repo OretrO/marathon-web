@@ -229,6 +229,54 @@
             </section>
             @endif
         @endauth
+
+        @auth
+            @if(auth()->id() !== $user['id'])
+            <!-- Suivre / Ne plus suivre -->
+            <section class="profile-section">
+                <div class="section-content">
+                    <form method="POST" action="{{ route('users.follow', $user['id']) }}" class="follow-form">
+                        @csrf
+                        <button type="submit" class="btn btn-follow">
+                            {{ $is_following ?? false ? 'Ne plus suivre' : 'Suivre' }}
+                        </button>
+                    </form>
+                </div>
+            </section>
+            @endif
+        @endauth
+
+        @if(!empty($notifications) && count($notifications) > 0)
+        <!-- Nouveaux articles des personnes suivies -->
+        <section class="profile-section">
+            <div class="section-header">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <h2>Nouveaux articles</h2>
+                <span class="notification-badge">{{ count($notifications) }}</span>
+            </div>
+            <div class="section-content">
+                <div class="notifications-list">
+                    @foreach($notifications as $notif)
+                        <a href="{{ route('articles.show', $notif['article_id']) }}" class="notification-item">
+                            <div class="notification-dot"></div>
+                            <div class="notification-content">
+                                <p class="notification-author">{{ $notif['author_name'] }} a publié un nouvel article</p>
+                                <h4 class="notification-title">{{ $notif['article_title'] }}</h4>
+                                <p class="notification-excerpt">{{ $notif['article_excerpt'] }}</p>
+                                <span class="notification-time">{{ $notif['created_at'] }}</span>
+                            </div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="notification-arrow">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+        @endif
     </div>
 </div>
 
@@ -559,6 +607,97 @@
 
 .profile-form .form-group label svg {
     color: var(--accent-orange);
+}
+
+/* Follow Button */
+.btn-follow {
+    display: inline-block;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--accent-orange);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.btn-follow:hover {
+    background: rgba(255, 107, 53, 0.9);
+}
+
+/* Notifications */
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--glass-light);
+    border: 1px solid var(--dark-border);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: var(--transition-base);
+}
+
+.notification-item:hover {
+    background: rgba(37, 99, 235, 0.15);
+    border-color: var(--blues-medium);
+}
+
+.notification-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-orange);
+    flex-shrink: 0;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-author {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.notification-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.notification-excerpt {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.notification-time {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: var(--spacing-xs);
+}
+
+.notification-arrow {
+    color: var(--text-muted);
+    transition: var(--transition-base);
+}
+
+.notification-item:hover .notification-arrow {
+    color: var(--accent-orange);
+    transform: translateX(4px);
 }
 
 /* Responsive */
