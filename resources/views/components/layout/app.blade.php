@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Blues & Boy's - Votre destination pour découvrir l'univers du Blues. Des articles passionnants sur l'histoire, les artistes et la culture blues.">
     <meta name="theme-color" content="#0a1628">
-    
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     
