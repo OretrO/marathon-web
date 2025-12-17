@@ -10,7 +10,7 @@
             <ul>
                 @foreach($articles['data'] as $a)
                     <li>
-                        <a href="/articles/{{ $a['slug'] ?? $a['id'] }}">{{ $a['title'] }}</a>
+                        <a href="{{ route('articles.show', $a['id']) }}">{{ $a['title'] }}</a>
                         <p>{{ $a['excerpt'] }}</p>
                     </li>
                 @endforeach
@@ -25,4 +25,3 @@
         @endif
     </div>
 @endsection
-
