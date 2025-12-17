@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\Rythme;
+use App\Models\Accessibilite;
+use App\Models\Conclusion;
 use Illuminate\Http\Request;
 
 class ArticleController extends Controller
@@ -39,6 +42,62 @@ class ArticleController extends Controller
         return view('articles.index', compact('articles', 'searchQuery'));
     }
 
+    public function create()
+    {
+        $rythmes = Rythme::all();
+        $accessibilites = Accessibilite::all();
+        $conclusions = Conclusion::all();
+
+        return view('articles.create', compact('rythmes', 'accessibilites', 'conclusions'));
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'titre' => 'required|string|max:255',
+            'resume' => 'required|string',
+            'texte' => 'required|string',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'media' => 'required|mimes:mp3,wav,ogg|max:20480',
+            'rythme_id' => 'required|exists:rythmes,id',
+            'accessibilite_id' => 'required|exists:accessibilites,id',
+            'conclusion_id' => 'required|exists:conclusions,id',
+        ]);
+
+        // Gérer l'action (publish ou draft)
+        $action = $request->input('action', 'publish');
+        $en_ligne = ($action === 'publish') ? 1 : 0;
+
+        // Uploader l'image
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('articles/images', 'public');
+            $validated['image'] = '/storage/' . $imagePath;
+        }
+
+        // Uploader le média
+        if ($request->hasFile('media')) {
+            $mediaPath = $request->file('media')->store('articles/media', 'public');
+            $validated['media'] = '/storage/' . $mediaPath;
+        }
+
+        // Ajouter l'utilisateur et le statut
+        $validated['user_id'] = auth()->id();
+        $validated['en_ligne'] = $en_ligne;
+        $validated['nb_vues'] = 0;
+
+        $article = Article::create($validated);
+
+        return redirect()
+            ->route('articles.index')
+            ->with('success', 'Article ' . ($en_ligne ? 'publié' : 'enregistré en brouillon') . ' avec succès!');
+    }
+
+    public function myArticles()
+    {
+        $articles = Article::where('user_id', auth()->id())->orderBy('created_at', 'desc')->get();
+        return view('articles.my-articles', compact('articles'));
+    }
+
     public function show($id)
     {
         $article = Article::findOrFail($id);
@@ -46,6 +105,8 @@ class ArticleController extends Controller
         if (!$article->en_ligne && (!auth()->check() || $article->user_id !== auth()->id())) {
             abort(403, 'Vous n\'avez pas accès à cet article.');
         }
+
+        $article->increment('nb_vues');
 
         return view('articles.show', compact('article'));
     }
