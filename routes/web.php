@@ -50,6 +50,9 @@ Route::get('/articles/{id}/edit', [ArticleController::class, 'edit'])->name('art
 
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
 Route::patch('/articles/{id}', [ArticleController::class, 'update'])->name('articles.update');
+Route::patch('/articles/{article}/toggle-status', [ArticleController::class, 'toggleStatus'])
+    ->name('articles.toggleStatus')
+    ->middleware('auth');
 
 
 Route::get('/users/{user}', [UserProfileController::class, 'show'])->name('users.show');
