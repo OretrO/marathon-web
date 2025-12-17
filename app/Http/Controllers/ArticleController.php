@@ -7,7 +7,6 @@ use App\Models\Rythme;
 use App\Models\Accessibilite;
 use App\Models\Conclusion;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class ArticleController extends Controller
 {
@@ -124,58 +123,19 @@ class ArticleController extends Controller
         return view('articles.show', compact('article'));
     }
 
-    public function edit($id)
+    public function toggleStatus(Article $article)
     {
-        $article = Article::findOrFail($id);
-
-        if (! auth()->check() || auth()->id() !== $article->user_id) {
-            abort(403);
+        // Vérifier que l'utilisateur est bien le propriétaire de l'article
+        if ($article->user_id !== auth()->id()) {
+            abort(403, 'Vous n\'êtes pas autorisé à modifier cet article.');
         }
 
-        return view('articles.edit', compact('article'));
-    }
+        // Inverser le statut en_ligne
+        $article->en_ligne = !$article->en_ligne;
+        $article->save();
 
-    public function update(Request $request, $id)
-    {
-        $article = Article::findOrFail($id);
+        $status = $article->en_ligne ? 'activé' : 'désactivé';
 
-        if (! auth()->check() || auth()->id() !== $article->user_id) {
-            return redirect()->back()->with('error', 'Unauthorized');
-        }
-
-        $data = $request->validate([
-            'titre' => ['required', 'string', 'max:255'],
-            'resume' => ['required', 'string'],
-            'texte' => ['required', 'string'],
-            'en_ligne' => ['nullable', 'boolean'],
-            'image' => ['nullable', 'file', 'image', 'max:5120'], // max 5MB
-            'media' => ['nullable', 'file', 'mimetypes:audio/mpeg,audio/mp3,audio/*', 'max:10240'], // max 10MB
-            'image_url' => ['nullable', 'url'],
-            'media_url' => ['nullable', 'url'],
-        ]);
-
-        // Gérer l'image : upload ou URL
-        if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('public/images');
-            // store returns storage path like public/images/xxx
-            $data['image'] = '/storage/' . substr($path, strlen('public/'));
-        } elseif (!empty($data['image_url'])) {
-            $data['image'] = $data['image_url'];
-        }
-
-        // Gérer le media : upload ou URL
-        if ($request->hasFile('media')) {
-            $path = $request->file('media')->store('public/media');
-            $data['media'] = '/storage/' . substr($path, strlen('public/'));
-        } elseif (!empty($data['media_url'])) {
-            $data['media'] = $data['media_url'];
-        }
-
-        // Assurer que en_ligne est renseigné (checkbox non cochée n'est pas present)
-        $data['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
-
-        $article->update($data);
-
-        return redirect()->route('articles.show', $article->id)->with('status', 'Article mis à jour');
+        return redirect()->back()->with('success', "L'article a été {$status} avec succès.");
     }
 }

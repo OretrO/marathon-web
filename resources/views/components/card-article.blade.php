@@ -5,8 +5,13 @@
         @else
             <div class="article-card-image-placeholder">Image non disponible</div>
         @endif
+
         @if($article->rythme)
             <span class="article-badge">{{ $article->rythme->texte ?? 'Rythme' }}</span>
+        @endif
+
+        @if(auth()->check() && $article->user_id === auth()->id() && !$article->en_ligne)
+            <span class="article-badge-draft">✎ Brouillon</span>
         @endif
     </div>
 

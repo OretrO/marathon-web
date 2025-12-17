@@ -10,7 +10,7 @@
             <a href="{{ route('articles.index') }}" class="navbar-link">Articles</a>
 
             @auth
-                <a href="{{ route('articles.my') }}" class="navbar-link">Mes articles</a>
+                <a href="{{ route('articles.mine') }}" class="navbar-link">Mes articles</a>
                 <a href="{{ route('users.show', Auth::user()->id) }}" class="navbar-link">Profil</a>
             @endauth
 
@@ -31,4 +31,3 @@
         </div>
     </div>
 </nav>
-
