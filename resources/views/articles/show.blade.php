@@ -66,7 +66,11 @@
             @endif
 
             <div class="article-content">
-                {!! nl2br(e($article->texte)) !!}
+                <div class="article-content markdown-body">
+                    <x-markdown>
+                        {!! $article->texte !!}
+                    </x-markdown>
+                </div>
             </div>
 
             <div class="article-actions">

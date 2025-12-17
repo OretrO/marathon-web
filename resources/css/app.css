@@ -509,4 +509,49 @@ body {
         font-size: 0.9rem;
     }
 }
+/* Style minimal pour le markdown*/
+.markdown-body {
+    font-family: sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
 
+/* Espacement entre les paragraphes */
+.markdown-body p {
+    margin-bottom: 1.5rem;
+}
+
+/* Style des titres générés par le markdown (# Titre) */
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    color: #111;
+}
+.markdown-body h1 { font-size: 2rem; border-bottom: 1px solid #eaeaea; padding-bottom: 0.3em; }
+.markdown-body h2 { font-size: 1.5rem; }
+
+/* Listes à puces (- item) */
+.markdown-body ul, .markdown-body ol {
+    padding-left: 2rem;
+    margin-bottom: 1.5rem;
+}
+.markdown-body ul { list-style-type: disc; }
+.markdown-body ol { list-style-type: decimal; }
+
+/* Citations (> citation) */
+.markdown-body blockquote {
+    border-left: 4px solid #ddd;
+    padding-left: 1rem;
+    color: #666;
+    font-style: italic;
+    margin-left: 0;
+}
+
+/* Code (`code`) */
+.markdown-body pre {
+    background: #f4f4f4;
+    padding: 1rem;
+    border-radius: 5px;
+    overflow-x: auto;
+}
