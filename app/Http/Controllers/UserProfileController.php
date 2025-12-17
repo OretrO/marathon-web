@@ -26,8 +26,10 @@ class UserProfileController extends Controller
 
         // Articles publiés (votre code existant)
         $articlesQuery = $user->mesArticles()->where('en_ligne', true)->orderByDesc('created_at');
+
         $perPage = (int) $request->query('per_page', 10);
         $perPage = $perPage <= 0 ? 10 : min(50, $perPage);
+
         $articles = $articlesQuery->paginate($perPage)->appends($request->query());
 
         $publishedItems = $articles->getCollection()->map(function ($a) {
@@ -57,7 +59,8 @@ class UserProfileController extends Controller
             'user' => [
                 'id' => $user->id,
                 'name' => $user->name,
-                'avatar_url' => $user->avatar ?? null,
+                'avatar_url' => $user->avatar_url,
+                'avatar_raw' => $user->getAttribute('avatar') ?? '',
                 'followers_count' => $followersCount,
                 'following_count' => $followingCount,
                 'is_followed_by_me' => $isFollowedByMe, // Important pour le bouton UI
@@ -143,14 +146,21 @@ class UserProfileController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'avatar' => ['nullable', 'string', 'max:1024'],
+            'avatar' => ['nullable', 'string', 'max:1024'], // on accepte une URL ou un chemin
         ]);
 
         $user->fill($data);
         $user->save();
 
         if ($request->wantsJson()) {
-            return response()->json(['message' => 'Updated', 'user' => $user]);
+            return response()->json([
+                'message' => 'Profile updated',
+                'user' => [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'avatar_url' => $user->avatar_url,
+                ],
+            ]);
         }
         return redirect()->back()->with('status', 'Profil mis à jour');
     }
