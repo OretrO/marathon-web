@@ -16,7 +16,7 @@
                 </div>
             @else
                 <div class="no-articles">
-                    <p>Aucun article trouvé.</p>
+                    <p>Aucun article trouve.</p>
                 </div>
             @endif
         </div>
