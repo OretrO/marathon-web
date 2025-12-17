@@ -20,6 +20,10 @@ class Article extends Model
         return $this->belongsToMany(User::class, 'likes')->withPivot("nature");
     }
 
+    public function articleLikes() {
+        return $this->hasMany(\App\Models\Like::class);
+    }
+
     public function accessibilite() {
         return $this->belongsTo(Accessibilite::class);
     }

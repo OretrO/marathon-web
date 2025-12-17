@@ -57,6 +57,16 @@
                 <span class="article-meta-label">Vues:</span>
                 <span class="article-meta-value">{{ $article->nb_vues }}</span>
             </div>
+            <div class="article-meta-item">
+                @php
+                    $likes = App\Models\Like::where('article_id', $article->id)->where('nature', 1)->count();
+                    $dislikes = App\Models\Like::where('article_id', $article->id)->where('nature', 0)->count();
+                @endphp
+                <span class="article-likes-badge">
+                    👍 <span class="like-count-card">{{ $likes }}</span>
+                    👎 <span class="dislike-count-card">{{ $dislikes }}</span>
+                </span>
+            </div>
         </div>
 
         <div class="article-card-footer">
@@ -142,5 +152,31 @@
 
 .article-btn-detail:hover svg {
     transform: translateX(4px);
+}
+
+.article-likes-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.35rem 0.75rem;
+    background: rgba(15, 39, 68, 0.6);
+    border-radius: 16px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border: 1px solid #1e3a5f;
+    transition: all 0.2s ease;
+    color: #93c5fd;
+}
+
+.article-likes-badge:hover {
+    background: rgba(26, 68, 128, 0.8);
+    border-color: #3b82f6;
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.2);
+}
+
+.like-count-card,
+.dislike-count-card {
+    min-width: 1rem;
+    text-align: center;
 }
 </style>

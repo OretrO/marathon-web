@@ -5,6 +5,7 @@ use App\Http\Controllers\AccueilController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\UserProfileController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LikeController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
@@ -44,6 +45,15 @@ Route::patch('/articles/{id}', [ArticleController::class, 'update'])->name('arti
 Route::patch('/articles/{article}/toggle-status', [ArticleController::class, 'toggleStatus'])
     ->name('articles.toggleStatus')
     ->middleware('auth');
+Route::post('/articles/{article}/commentaires', [ArticleController::class, 'storeComment'])
+    ->name('articles.storeComment')
+    ->middleware('auth');
+
+// Likes
+Route::post('/articles/{article}/like', [LikeController::class, 'toggle'])
+    ->name('articles.like')
+    ->middleware('auth');
+
 
 // Users
 Route::get('/users/{user}', [UserProfileController::class, 'show'])->name('users.show');

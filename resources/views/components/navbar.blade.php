@@ -30,6 +30,7 @@
                     </svg>
                     Ajouter
                 </a>
+
                 <a href="{{ route('articles.my') }}" class="navbar-link">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -37,6 +38,20 @@
                     </svg>
                     Mes articles
                 </a>
+
+                {{-- NOUVEAU BOUTON SUGGESTIONS --}}
+                <a href="{{ route('home') }}" class="navbar-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18h6"></path>
+                        <path d="M10 22h4"></path>
+                        <path d="M12 2v1"></path>
+                        <path d="M12 14a4 4 0 0 1-4-4 4.5 4.5 0 0 1 9 0 4 4 0 0 1-4 4z"></path>
+                        <path d="M19 11h1"></path>
+                        <path d="M4 11h1"></path>
+                    </svg>
+                    Suggestions
+                </a>
+
                 <a href="{{ route('users.show', Auth::user()->id) }}" class="navbar-link">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -47,7 +62,6 @@
             @endauth
         </div>
 
-        <!-- Barre de recherche -->
         <form action="{{ route('articles.index') }}" method="GET" class="navbar-search">
             <button type="submit" class="navbar-search-btn">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -55,16 +69,13 @@
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
             </button>
-            <input type="text" name="query" placeholder="Rechercher un thème..." class="navbar-search-input" value="{{ request('query') }}">
+            <input type="text" name="query" placeholder="Rechercher..." class="navbar-search-input" value="{{ request('query') }}">
         </form>
 
         @auth
             <div class="navbar-user">
+                <img src="{{ Auth::user()->avatar_url ?? asset('images/no-profile-picture.png') }}" alt="Avatar" class="navbar-avatar">
                 <span class="navbar-username">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: middle;">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
-                    </svg>
                     {{ Auth::user()->name }}
                 </span>
                 <form action="/logout" method="post" style="display: inline;">
@@ -101,7 +112,6 @@
             </div>
         @endauth
 
-        <!-- Menu hamburger pour mobile -->
         <div class="navbar-menu-icon" id="mobile-menu-toggle">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -112,8 +122,26 @@
     </div>
 </nav>
 
+{{-- Garder les styles et le script que tu avais déjà à la fin du fichier --}}
+
 <style>
 /* Styles spécifiques navbar */
+.navbar-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
 .navbar-add-btn {
     background: var(--accent-orange, #ec510e) !important;
     border-radius: 4px !important;
@@ -122,7 +150,7 @@
 }
 
 .navbar-add-btn:hover {
-    background: var(--accent-orange-dark, #94340a) !important;
+    background: var(--accent-orange, #94340a) !important;
 }
 
 @media (max-width: 1024px) {

@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Auth; // Ajout nécessaire
+use Illuminate\Support\Facades\Auth;
 
 class UserProfileController extends Controller
 {
@@ -14,7 +14,6 @@ class UserProfileController extends Controller
         $authId = auth()->id();
         $isOwner = $authId !== null && $authId === $user->id;
 
-        // 1. On vérifie si le visiteur suit déjà ce profil (pour le bouton)
         $isFollowedByMe = auth()->check()
             ? $user->suiveurs()->where('suiveur_id', $authId)->exists()
             : false;
@@ -22,9 +21,7 @@ class UserProfileController extends Controller
         $followersCount = $user->suiveurs()->count();
         $followingCount = $user->suivis()->count();
 
-        // 2. Chargement des Préférences (Rythmes et Ambiances)
 
-        // Articles publiés (votre code existant)
         $articlesQuery = $user->mesArticles()->where('en_ligne', true)->orderByDesc('created_at');
 
         $perPage = (int) $request->query('per_page', 10);
@@ -44,7 +41,6 @@ class UserProfileController extends Controller
             ];
         })->toArray();
 
-        // 3. Articles Aimés (Déplacé ici pour être visible par tout le monde, pas juste le propriétaire)
         $likedArticles = $user->likes()->where('en_ligne', true)->orderByDesc('created_at')->take(6)->get()->map(function ($a) {
             return [
                 'id' => $a->id,
@@ -54,7 +50,7 @@ class UserProfileController extends Controller
             ];
         })->toArray();
 
-        // Construction de la réponse
+
         $response = [
             'user' => [
                 'id' => $user->id,
@@ -63,10 +59,7 @@ class UserProfileController extends Controller
                 'avatar_raw' => $user->getAttribute('avatar') ?? '',
                 'followers_count' => $followersCount,
                 'following_count' => $followingCount,
-                'is_followed_by_me' => $isFollowedByMe, // Important pour le bouton UI
             ],
-
-            'liked_articles' => $likedArticles, // Disponible pour tous maintenant
             'articles' => [
                 'data' => $publishedItems,
                 'meta' => [
@@ -78,7 +71,14 @@ class UserProfileController extends Controller
             ],
         ];
 
-        // Si propriétaire : ajout des brouillons et liste détaillée des suivis
+        $isFollowing = false;
+        if ($authId) {
+            $isFollowing = auth()->user()->suivis()->where('suivi_id', $user->id)->exists();
+        }
+        $response['is_following'] = $isFollowing;
+
+
+        // Si le visiteur est le propriétaire, ajouter les brouillons et les articles aimés et la liste des suivis
         if ($isOwner) {
             $drafts = $user->mesArticles()->where('en_ligne', false)->orderByDesc('created_at')->get()->map(function ($a) {
                 return [
@@ -99,6 +99,24 @@ class UserProfileController extends Controller
 
             $response['drafts'] = $drafts;
             $response['following_list'] = $followingList;
+
+            // Récupérer les notifications non lues sur les nouveaux articles
+            $notifications = $user->unreadNotifications()
+                ->where('type', 'App\Notifications\NewArticlePublished')
+                ->take(10)
+                ->get()
+                ->map(function ($n) {
+                    return [
+                        'id' => $n->id,
+                        'article_id' => $n->data['article_id'],
+                        'article_title' => $n->data['article_title'],
+                        'article_excerpt' => $n->data['article_excerpt'],
+                        'author_name' => $n->data['author_name'],
+                        'created_at' => $n->created_at->diffForHumans(),
+                    ];
+                });
+
+            $response['notifications'] = $notifications;
         }
 
         if ($request->wantsJson()) {
@@ -141,15 +159,27 @@ class UserProfileController extends Controller
         if (! auth()->check() || auth()->id() !== $user->id) {
             return $request->wantsJson()
                 ? response()->json(['message' => 'Forbidden'], 403)
-                : response()->json(['message' => 'Forbidden'], 403); // Redirection standard possible ici
+                : redirect()->back()->with('error', 'Vous n\'êtes pas autorisé à modifier ce profil.');
         }
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'avatar' => ['nullable', 'string', 'max:1024'], // on accepte une URL ou un chemin
+            'avatar' => ['nullable', 'file', 'image', 'max:5120'],
+            'avatar_url' => ['nullable', 'url', 'max:1024'],
         ]);
 
-        $user->fill($data);
+
+        if ($request->hasFile('avatar')) {
+            $path = $request->file('avatar')->store('images');
+
+            $avatarPath = '/storage/' . $path ;
+            $user->avatar = $avatarPath;
+        } elseif (!empty($data['avatar_url'])) {
+            $user->avatar = $data['avatar_url'];
+        }
+
+        // Mettre à jour le nom
+        $user->name = $data['name'];
         $user->save();
 
         if ($request->wantsJson()) {
@@ -165,3 +195,4 @@ class UserProfileController extends Controller
         return redirect()->back()->with('status', 'Profil mis à jour');
     }
 }
+

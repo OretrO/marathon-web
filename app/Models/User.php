@@ -26,6 +26,10 @@ class User extends Authenticatable
         return $this->belongsToMany(Article::class, 'likes');
     }
 
+    public function articleLikes() {
+        return $this->hasMany(Like::class);
+    }
+
     // "Les gens que JE suis"
     public function suivis() {
         return $this->belongsToMany(User::class, 'suivis', 'suiveur_id', 'suivi_id');
@@ -62,20 +66,25 @@ class User extends Authenticatable
         $avatar = $this->attributes['avatar'] ?? null;
 
         if (! $avatar) {
-            // valeur par défaut (même que la migration)
-            return env('APP_URL') . '/storage/images/no-profile-picture.png';
+            // Image par défaut dans public/images
+            return asset('images/no-profile-picture.png');
         }
 
         if (Str::startsWith($avatar, ['http://', 'https://'])) {
             return $avatar;
         }
 
-        // si c'est déjà un chemin absolu commençant par '/', on le considère comme asset
+        // Si c'est un chemin qui commence par 'images/', on utilise asset directement
+        if (Str::startsWith($avatar, ['images/'])) {
+            return asset($avatar);
+        }
+
+        // Si c'est déjà un chemin absolu commençant par '/', on le considère comme asset
         if (Str::startsWith($avatar, ['/'])) {
             return asset($avatar);
         }
 
-        // sinon on essaie d'appeler asset
+        // Sinon on utilise asset directement
         return asset($avatar);
     }
 
@@ -88,6 +97,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'avatar',
     ];
 
     /**

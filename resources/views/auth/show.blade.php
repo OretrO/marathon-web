@@ -60,8 +60,6 @@
                 @forelse($user->likes as $article)
                     <div class="col-md-4 mb-4">
                         <div class="card h-100">
-                            {{-- Supposons que vous ayez une image --}}
-                            {{-- <img src="{{ $article->image }}" class="card-img-top" alt="..."> --}}
                             <div class="card-body">
                                 <h5 class="card-title">{{ $article->titre }}</h5>
                                 <p class="card-text">{{ Str::limit($article->contenu, 80) }}</p>
