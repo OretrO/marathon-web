@@ -6,14 +6,14 @@
             <div class="article-card-image-placeholder">Image non disponible</div>
         @endif
         @if($article->rythme)
-            <span class="article-badge">{{ $article->rythme->libelle ?? 'Rythme' }}</span>
+            <span class="article-badge">{{ $article->rythme->texte ?? 'Rythme' }}</span>
         @endif
     </div>
 
     <div class="article-card-content">
         <h3 class="article-card-title">{{ $article->titre }}</h3>
 
-        <p class="article-card-resume">{{ Str::limit($article->resume, 100) }}</p>
+        <p class="article-card-resume">{{ \Illuminate\Support\Str::limit($article->resume, 100) }}</p>
 
         <div class="article-card-meta">
             <div class="article-meta-item">
@@ -33,4 +33,3 @@
         </div>
     </div>
 </div>
-
