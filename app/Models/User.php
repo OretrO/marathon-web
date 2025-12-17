@@ -26,6 +26,10 @@ class User extends Authenticatable
         return $this->belongsToMany(Article::class, 'likes');
     }
 
+    public function articleLikes() {
+        return $this->hasMany(Like::class);
+    }
+
     // "Les gens que JE suis"
     public function suivis() {
         return $this->belongsToMany(User::class, 'suivis', 'suiveur_id', 'suivi_id');
