@@ -38,11 +38,6 @@
                             </div>
                             <div class="article-actions">
                                 <a href="{{ route('articles.show', $article->id) }}" class="btn btn-small btn-primary">Voir</a>
-                                <form action="{{ route('articles.destroy', $article->id) }}" method="POST" style="display:inline;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('Êtes-vous sûr?')">Supprimer</button>
-                                </form>
                             </div>
                         </div>
                     </div>
