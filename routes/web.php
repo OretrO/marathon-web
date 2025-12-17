@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CharacteristicController;
 use App\Http\Controllers\AccueilController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\UserProfileController;
