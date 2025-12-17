@@ -1,7 +1,7 @@
 <div class="article-card">
     <div class="article-card-image">
         @if($article->image)
-            <img src="{{ $article->image }}" alt="{{ $article->titre }}" />
+            <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}" />
         @else
             <div class="article-card-image-placeholder">Image non disponible</div>
         @endif
@@ -27,7 +27,7 @@
         </div>
 
         <div class="article-card-footer">
-            <a href="{{ route('article.detail', $article->id) }}" class="article-btn-detail">
+            <a href="{{ route('articles.show', $article->id) }}" class="article-btn-detail">
                 Lire plus
             </a>
         </div>
