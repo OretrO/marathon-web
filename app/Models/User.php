@@ -44,9 +44,6 @@ class User extends Authenticatable
         return $this->belongsToMany(Rythme::class); // Exemple
     }
 
-    public function ambiances() {
-        return $this->belongsToMany(Ambiance::class); // Exemple
-    }
 
     /**
      * The attributes that are mass assignable.
