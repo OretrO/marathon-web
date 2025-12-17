@@ -38,6 +38,9 @@ Route::get('/home', function () {
 // Routes Articles
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
+Route::patch('/articles/{article}/toggle-status', [ArticleController::class, 'toggleStatus'])
+    ->middleware('auth')
+    ->name('articles.toggleStatus');
 
 // Routes Users (Profil & Update)
 Route::get('/users/{user}', [UserProfileController::class, 'show'])->name('users.show');
