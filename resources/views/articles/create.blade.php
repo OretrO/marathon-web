@@ -161,11 +161,30 @@
             <!-- Boutons -->
             <div class="form-actions">
                 <button type="submit" name="action" value="publish" class="btn btn-primary">Publier</button>
-                <button type="submit" name="action" value="draft" class="btn btn-secondary">Garder en brouillon</button>
+                <button type="submit" name="action" value="draft" class="btn btn-secondary" onclick="return validateForm()">Garder en brouillon</button>
                 <a href="{{ route('articles.index') }}" class="btn btn-tertiary">Annuler</a>
             </div>
         </form>
     </div>
+
+    <script>
+        function validateForm() {
+            const titre = document.getElementById('titre').value.trim();
+            const resume = document.getElementById('resume').value.trim();
+            const texte = document.getElementById('texte').value.trim();
+            const image = document.getElementById('image').files.length;
+            const media = document.getElementById('media').files.length;
+            const rythmeId = document.getElementById('rythme_id').value;
+            const accessibiliteId = document.getElementById('accessibilite_id').value;
+            const conclusionId = document.getElementById('conclusion_id').value;
+
+            if (!titre || !resume || !texte || !image || !media || !rythmeId || !accessibiliteId || !conclusionId) {
+                alert('Veuillez remplir tous les champs obligatoires avant de garder en brouillon.');
+                return false;
+            }
+            return true;
+        }
+    </script>
 
     <style>
         .create-article-container {
