@@ -10,6 +10,8 @@
 <body>
     @include('components.navbar')
 
+    @include('components.characteristics-menu')
+
     <main class="main-content">
         @yield("contenu")
     </main>

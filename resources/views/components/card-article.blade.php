@@ -27,6 +27,12 @@
         </div>
 
         <div class="article-card-footer">
+            @if($article->rythme)
+                <a href="{{ route('rythmes.show', $article->rythme->id) }}">Rythme: {{ $article->rythme->texte }}</a>
+            @endif
+            @if($article->accessibilite)
+                <a href="{{ route('accessibilites.show', $article->accessibilite->id) }}">Accessibilité: {{ $article->accessibilite->texte }}</a>
+            @endif
             <a href="{{ route('articles.show', $article->id) }}" class="article-btn-detail">
                 Lire plus
             </a>
