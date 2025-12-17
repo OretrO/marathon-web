@@ -73,6 +73,33 @@
                 </div>
             </div>
 
+            <!-- Section des commentaires -->
+            <div class="article-comments">
+                <h2>Commentaires ({{ $article->avis->count() }})</h2>
+
+                @if($article->avis->count() > 0)
+                    <div class="comments-list">
+                        @foreach($article->avis as $avis)
+                            <div class="comment-item">
+                                <div class="comment-header">
+                                    <div class="comment-author">
+                                        <strong>{{ $avis->user->name }}</strong>
+                                    </div>
+                                    <div class="comment-date">
+                                        {{ $avis->created_at->diffForHumans() }}
+                                    </div>
+                                </div>
+                                <div class="comment-content">
+                                    {{ $avis->contenu }}
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <p class="no-comments">Aucun commentaire pour le moment. Soyez le premier à commenter !</p>
+                @endif
+            </div>
+
             <div class="article-actions">
                 <a href="{{ route('articles.index') }}" class="btn btn-secondary">Retour aux articles</a>
             </div>
