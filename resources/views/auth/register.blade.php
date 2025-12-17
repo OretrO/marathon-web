@@ -31,7 +31,7 @@
                 </div>
             @endif
 
-            <form action="{{ route('register') }}" method="post" class="auth-form">
+            <form action="{{ route('register') }}" method="post" class="auth-form" autocomplete="off">
                 @csrf
 
                 <div class="form-group">
