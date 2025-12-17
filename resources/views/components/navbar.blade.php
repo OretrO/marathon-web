@@ -74,7 +74,7 @@
 
         @auth
             <div class="navbar-user">
-                <img src="{{ Auth::user()->avatar_url }}" alt="Avatar" class="navbar-avatar">
+                <img src="{{ Auth::user()->avatar_url ?? asset('images/no-profile-picture.png') }}" alt="Avatar" class="navbar-avatar">
                 <span class="navbar-username">
                     {{ Auth::user()->name }}
                 </span>

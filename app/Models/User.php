@@ -62,21 +62,26 @@ class User extends Authenticatable
         $avatar = $this->attributes['avatar'] ?? null;
 
         if (! $avatar) {
-            // valeur par défaut - utiliser asset pour être compatible avec tous les environnements
-            return asset('storage/images/no-profile-picture.png');
+            // Image par défaut dans public/images
+            return asset('images/no-profile-picture.png');
         }
 
         if (Str::startsWith($avatar, ['http://', 'https://'])) {
             return $avatar;
         }
 
-        // si c'est déjà un chemin absolu commençant par '/', on le considère comme asset
+        // Si c'est un chemin qui commence par 'images/', on utilise asset directement
+        if (Str::startsWith($avatar, ['images/'])) {
+            return asset($avatar);
+        }
+
+        // Si c'est déjà un chemin absolu commençant par '/', on le considère comme asset
         if (Str::startsWith($avatar, ['/'])) {
             return asset($avatar);
         }
 
-        // sinon on essaie d'appeler asset
-        return asset('storage/' . $avatar);
+        // Sinon on utilise asset directement
+        return asset($avatar);
     }
 
     /**
