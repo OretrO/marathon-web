@@ -79,7 +79,7 @@
                     {{ Auth::user()->name }}
                 </span>
                 <form action="{{ route('logout') }}" method="post" style="display: inline;">
-                    @csrf
+                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
                     <button type="submit" class="navbar-link navbar-logout">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>

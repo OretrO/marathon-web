@@ -32,7 +32,7 @@
         @endif
 
         <form action="{{ route('articles.store') }}" method="POST" enctype="multipart/form-data" class="article-form" id="articleForm">
-            @csrf
+            <input type="hidden" name="_token" value="{{ csrf_token() }}">
 
             <div class="form-section">
                 <h2>

@@ -3,7 +3,7 @@
         @if($article->image)
             <img src="{{ asset($article->image) }}" 
                  alt="{{ $article->titre }}" 
-                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'article-card-image-placeholder\'><svg xmlns=\'http://www.w3.org/2000/svg\' width=\'48\' height=\'48\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><circle cx=\'5.5\' cy=\'17.5\' r=\'2.5\'/><circle cx=\'17.5\' cy=\'15.5\' r=\'2.5\'/><path d=\'M8 17V5l12-2v12\'/><path d=\'M8 8l12-2\'/></svg><span>Image non disponible</span></div>';" />
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'article-card-image-placeholder\'><svg xmlns=\'http://www.w3.org/2000/svg\' width=\'48\' height=\'48\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><circle cx=\'5.5\' cy=\'17.5\' r=\'2.5\'></ circle><circle cx=\'17.5\' cy=\'15.5\' r=\'2.5\'></circle><path d=\'M8 17V5l12-2v12\'></path><path d=\'M8 8l12-2\'></path></svg><span>Image non disponible</span></div>';">
         @else
             <div class="article-card-image-placeholder">
                 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">

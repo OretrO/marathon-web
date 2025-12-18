@@ -190,7 +190,7 @@
                     @endif
                     
                     <form method="POST" action="{{ route('users.update', $user['id']) }}" class="profile-form" enctype="multipart/form-data">
-                        @csrf
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         @method('PATCH')
 
                         <div class="form-group">
@@ -254,7 +254,7 @@
             <section class="profile-section">
                 <div class="section-content">
                     <form method="POST" action="{{ route('users.follow', $user['id']) }}" class="follow-form">
-                        @csrf
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         <button type="submit" class="btn btn-follow">
                             {{ $is_following ?? false ? 'Ne plus suivre' : 'Suivre' }}
                         </button>

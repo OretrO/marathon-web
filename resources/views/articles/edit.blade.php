@@ -31,7 +31,7 @@
             @endif
 
             <form method="POST" action="{{ route('articles.update', $article->id) }}" enctype="multipart/form-data" class="edit-form">
-                @csrf
+                <input type="hidden" name="_token" value="{{ csrf_token() }}">
                 @method('PATCH')
 
                 <div class="form-group animate-fade-in-up delay-100">

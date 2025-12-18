@@ -36,7 +36,7 @@
                 @auth
                     @if(auth()->id() !== $user->id)
                         <form action="{{ route('users.follow', $user) }}" method="POST">
-                            @csrf
+                            <input type="hidden" name="_token" value="{{ csrf_token() }}">
                             @if($user->estSuiviPar(auth()->id()))
                                 <button type="submit" class="btn btn-secondary">Ne plus suivre</button>
                             @else
@@ -85,7 +85,7 @@
                                 </div>
 
                                 <form action="{{ route('users.follow', $simUser) }}" method="POST">
-                                    @csrf
+                                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
                                     @if($simUser->estSuiviPar(auth()->id()))
                                         <button type="submit" class="btn btn-secondary" style="width: 100%; padding: 0.5rem; font-size: 0.75rem;">Suivi</button>
                                     @else

@@ -34,7 +34,7 @@
                     </div>
 
                     <form action="{{ route('articles.toggleStatus', $article->id) }}" method="POST">
-                        @csrf
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         @method('PATCH')
                         <button type="submit" class="btn btn-toggle">
                             @if($article->en_ligne)
@@ -154,7 +154,7 @@
                     <div class="comment-form-container">
                         <h3>Ajouter un commentaire</h3>
                         <form action="{{ route('articles.storeComment', $article->id) }}" method="POST" class="comment-form">
-                            @csrf
+                            <input type="hidden" name="_token" value="{{ csrf_token() }}">
                             <div class="form-group">
                                 <textarea
                                     name="contenu"
