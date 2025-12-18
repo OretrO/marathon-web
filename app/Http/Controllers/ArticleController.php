@@ -7,6 +7,7 @@ use App\Models\Rythme;
 use App\Models\Accessibilite;
 use App\Models\Conclusion;
 use App\Notifications\NewArticlePublished;
+use App\Notifications\ArticleCommented;
 use Illuminate\Http\Request;
 
 class ArticleController extends Controller
@@ -124,7 +125,7 @@ class ArticleController extends Controller
             $mediaPath = $media->storeAs('public/media', $mediaName);
             $validated['media'] = '/storage/media/' . $mediaName;
         } else {
-            $validated['media'] = null;
+            $validated['media'] = '';
         }
 
         // Valeurs par défaut pour les brouillons
@@ -132,6 +133,9 @@ class ArticleController extends Controller
             $validated['rythme_id'] = $validated['rythme_id'] ?? 1;
             $validated['accessibilite_id'] = $validated['accessibilite_id'] ?? 1;
             $validated['conclusion_id'] = $validated['conclusion_id'] ?? 1;
+            $validated['image'] = $validated['image'] ?? 'images/no-profile-picture.png';
+            $validated['resume'] = $validated['resume'] ?? '';
+            $validated['texte'] = $validated['texte'] ?? '';
         }
 
 
@@ -199,14 +203,16 @@ class ArticleController extends Controller
         }
 
         $wasOffline = !$article->en_ligne;
+        $en_ligne = $request->has('en_ligne') ? 1 : 0;
 
+        // Adapter les règles de validation en fonction du statut
         $rules = [
             'titre' => 'required|string|max:255',
-            'resume' => 'required|string|max:1000',
-            'texte' => 'required|string|max:50000',
-            'rythme_id' => 'required|exists:rythmes,id',
-            'accessibilite_id' => 'required|exists:accessibilites,id',
-            'conclusion_id' => 'required|exists:conclusions,id',
+            'resume' => $en_ligne ? 'required|string|max:1000' : 'nullable|string|max:1000',
+            'texte' => $en_ligne ? 'required|string|max:50000' : 'nullable|string|max:50000',
+            'rythme_id' => $en_ligne ? 'required|exists:rythmes,id' : 'nullable|exists:rythmes,id',
+            'accessibilite_id' => $en_ligne ? 'required|exists:accessibilites,id' : 'nullable|exists:accessibilites,id',
+            'conclusion_id' => $en_ligne ? 'required|exists:conclusions,id' : 'nullable|exists:conclusions,id',
             'en_ligne' => 'nullable|boolean',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
             'media' => 'nullable|mimes:mp3,wav,ogg,m4a|max:20480',
@@ -217,15 +223,15 @@ class ArticleController extends Controller
         $messages = [
             'titre.required' => 'Le titre est obligatoire.',
             'titre.max' => 'Le titre ne peut pas dépasser 255 caractères.',
-            'resume.required' => 'Le résumé est obligatoire.',
+            'resume.required' => 'Le résumé est obligatoire pour publier un article.',
             'resume.max' => 'Le résumé ne peut pas dépasser 1000 caractères.',
-            'texte.required' => 'Le texte est obligatoire.',
+            'texte.required' => 'Le texte est obligatoire pour publier un article.',
             'texte.max' => 'Le texte ne peut pas dépasser 50000 caractères.',
-            'rythme_id.required' => 'Le rythme est obligatoire.',
+            'rythme_id.required' => 'Le rythme est obligatoire pour publier un article.',
             'rythme_id.exists' => 'Le rythme sélectionné n\'existe pas.',
-            'accessibilite_id.required' => 'L\'accessibilité est obligatoire.',
+            'accessibilite_id.required' => 'L\'accessibilité est obligatoire pour publier un article.',
             'accessibilite_id.exists' => 'L\'accessibilité sélectionnée n\'existe pas.',
-            'conclusion_id.required' => 'La conclusion est obligatoire.',
+            'conclusion_id.required' => 'La conclusion est obligatoire pour publier un article.',
             'conclusion_id.exists' => 'La conclusion sélectionnée n\'existe pas.',
             'image.image' => 'Le fichier doit être une image.',
             'image.mimes' => 'L\'image doit être au format: jpeg, png, jpg, gif ou webp.',
@@ -240,6 +246,48 @@ class ArticleController extends Controller
 
         // Sanitiser les entrées texte
         $data['titre'] = strip_tags($data['titre']);
+        $data['resume'] = $data['resume'] ?? '';
+        $data['texte'] = $data['texte'] ?? '';
+
+        // Valeurs par défaut pour les brouillons
+        if (!$en_ligne) {
+            $data['rythme_id'] = $data['rythme_id'] ?? $article->rythme_id ?? 1;
+            $data['accessibilite_id'] = $data['accessibilite_id'] ?? $article->accessibilite_id ?? 1;
+            $data['conclusion_id'] = $data['conclusion_id'] ?? $article->conclusion_id ?? 1;
+        }
+
+        // Vérifier les champs obligatoires pour la publication
+        if ($en_ligne) {
+            $missingFields = [];
+
+            if (empty($data['resume'])) {
+                $missingFields[] = 'Résumé';
+            }
+            if (empty($data['texte'])) {
+                $missingFields[] = 'Texte';
+            }
+            if (empty($data['rythme_id'])) {
+                $missingFields[] = 'Rythme';
+            }
+            if (empty($data['accessibilite_id'])) {
+                $missingFields[] = 'Accessibilité';
+            }
+            if (empty($data['conclusion_id'])) {
+                $missingFields[] = 'Conclusion';
+            }
+
+            $mediaExists = ($article->media && $article->media !== '');
+            if (!$mediaExists && !$request->hasFile('media') && empty($data['media_url'] ?? '')) {
+                $missingFields[] = 'Fichier audio';
+            }
+
+            if (!empty($missingFields)) {
+                $fieldList = implode(', ', $missingFields);
+                return redirect()->back()
+                    ->withInput()
+                    ->with('error', 'Champs obligatoires manquants pour publier : ' . $fieldList);
+            }
+        }
 
         // Gérer l'image : upload ou URL
         if ($request->hasFile('image')) {
@@ -269,7 +317,7 @@ class ArticleController extends Controller
         // Gérer le media : upload ou URL
         if ($request->hasFile('media')) {
             // Supprimer l'ancien média si il existe et n'est pas une URL externe
-            if ($article->media && !filter_var($article->media, FILTER_VALIDATE_URL)) {
+            if ($article->media && $article->media !== '' && !filter_var($article->media, FILTER_VALIDATE_URL)) {
                 $oldMediaPath = public_path(ltrim($article->media, '/'));
                 if (file_exists($oldMediaPath)) {
                     @unlink($oldMediaPath);
@@ -291,8 +339,9 @@ class ArticleController extends Controller
             unset($data['media']);
         }
 
+
         // Gérer le statut en_ligne (checkbox)
-        $data['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
+        $data['en_ligne'] = $en_ligne;
 
         $article->update($data);
 
@@ -345,6 +394,11 @@ class ArticleController extends Controller
             'contenu' => $validated['contenu'],
             'user_id' => auth()->id(),
         ]);
+
+        // Envoyer une notification à l'auteur si ce n'est pas lui qui commente
+        if ($article->user_id !== auth()->id()) {
+            $article->editeur->notify(new ArticleCommented($article, auth()->user(), $validated['contenu']));
+        }
 
         return redirect()->back()->with('success', 'Commentaire ajouté avec succès !');
     }
