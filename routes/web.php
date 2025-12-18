@@ -71,3 +71,7 @@ Route::get('/conclusions', [CharacteristicController::class, 'indexConclusions']
 Route::get('/conclusions/{conclusion}', [CharacteristicController::class, 'byConclusion'])->name('conclusions.show');
 
 
+// Wiki
+Route::get('/wiki', function () {
+    return view('wiki');
+})->name("wiki");
