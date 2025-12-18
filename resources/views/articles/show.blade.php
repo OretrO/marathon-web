@@ -16,9 +16,20 @@
                     <div>
                         <span>Statut:</span>
                         @if($article->en_ligne)
-                            <span class="badge badge-success">✓ Publié</span>
+                            <span class="badge badge-success">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: middle;">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Publié
+                            </span>
                         @else
-                            <span class="badge badge-warning">✎ Brouillon</span>
+                            <span class="badge badge-warning">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: middle;">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                </svg>
+                                Brouillon
+                            </span>
                         @endif
                     </div>
 
@@ -36,7 +47,12 @@
 
                     @if(!$article->en_ligne)
                         <p class="info-message">
-                            ℹ️ Cet article est en mode brouillon. Seul vous pouvez le voir.
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px; vertical-align: middle; color: var(--blues-bright);">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            Cet article est en mode brouillon. Seul vous pouvez le voir.
                         </p>
                     @endif
                 </div>
@@ -94,19 +110,35 @@
                                 class="vote-btn like-btn @if($userVote === 1) active @endif"
                                 data-article-id="{{ $article->id }}"
                                 data-nature="1">
-                            👍 <span class="like-counter">{{ $likes }}</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+                            </svg>
+                            <span class="like-counter">{{ $likes }}</span>
                         </button>
 
                         <button type="button"
                                 class="vote-btn dislike-btn @if($userVote === 0) active @endif"
                                 data-article-id="{{ $article->id }}"
                                 data-nature="0">
-                            👎 <span class="dislike-counter">{{ $dislikes }}</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"></path>
+                            </svg>
+                            <span class="dislike-counter">{{ $dislikes }}</span>
                         </button>
                     @else
                         <div class="votes-display">
-                            <span>👍 {{ $likes }}</span>
-                            <span>👎 {{ $dislikes }}</span>
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+                                </svg>
+                                {{ $likes }}
+                            </span>
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"></path>
+                                </svg>
+                                {{ $dislikes }}
+                            </span>
                             <p><a href="{{ route('login') }}">Connectez-vous</a> pour voter</p>
                         </div>
                     @endauth

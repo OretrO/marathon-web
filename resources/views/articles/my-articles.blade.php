@@ -2,49 +2,55 @@
 
 @section('contenu')
     <div class="my-articles-container">
-        <div class="my-articles-header">
-            <h1>Mes articles</h1>
-            <a href="{{ route('articles.create') }}" class="btn btn-primary">+ Créer un article</a>
+        <div class="my-articles-header animate-fade-in-up">
+            <h1>
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 12px; color: var(--accent-orange);">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                Mes articles
+            </h1>
+            <a href="{{ route('articles.create') }}" class="bb-btn bb-btn--primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Créer un article
+            </a>
         </div>
 
         @if (session('success'))
-            <div class="alert alert-success">
+            <div class="bb-alert bb-alert--success animate-fade-in-up">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
                 {{ session('success') }}
             </div>
         @endif
 
         @if ($articles->isEmpty())
-            <div class="no-articles">
-                <p>Vous n'avez pas encore créé d'articles.</p>
-                <a href="{{ route('articles.create') }}" class="btn btn-primary">Créer votre premier article</a>
+            <div class="bb-empty-state animate-fade-in-up">
+                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="bb-empty-state__icon">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                    <line x1="9" y1="15" x2="15" y2="15"></line>
+                </svg>
+                <h3 class="bb-empty-state__title">Vous n'avez pas encore créé d'articles</h3>
+                <p class="bb-empty-state__description">Partagez votre passion pour le blues avec la communauté !</p>
+                <a href="{{ route('articles.create') }}" class="bb-btn bb-btn--primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Créer votre premier article
+                </a>
             </div>
         @else
-            <div class="articles-grid">
+            <div class="articles-list">
                 @foreach ($articles as $article)
-                    <div class="article-card">
-                        @if ($article->image)
-                            <div class="article-card-image">
-                                @php
-                                    $imgSrc = (\Illuminate\Support\Str::startsWith($article->image, ['http://', 'https://'])) ? $article->image : asset($article->image);
-                                @endphp
-                                <img src="{{ $imgSrc }}" alt="{{ $article->titre }}" />
-                            </div>
-                        @endif
-                        <div class="article-card-content">
-                            <h3>{{ $article->titre }}</h3>
-                            <p class="article-resume">{{ \Illuminate\Support\Str::limit($article->resume, 100) }}</p>
-                            <div class="article-meta">
-                                <span class="status @if($article->en_ligne) published @else draft @endif">
-                                    {{ $article->en_ligne ? 'Publié' : 'Brouillon' }}
-                                </span>
-                                <span class="views">{{ $article->nb_vues }} vues</span>
-                            </div>
-                            <div class="article-actions">
-                                <a href="{{ route('articles.show', $article->id) }}" class="btn btn-small btn-primary">Voir</a>
-                                <a href="{{ route('articles.edit', $article->id) }}" class="btn btn-small btn-secondary">Modifier</a>
-                            </div>
-                        </div>
-                    </div>
+                    @include('components.card-article', ['article' => $article])
                 @endforeach
             </div>
         @endif
@@ -52,173 +58,41 @@
 
     <style>
         .my-articles-container {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--spacing-xl, 2rem);
         }
 
         .my-articles-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #3498db;
+            margin-bottom: var(--spacing-xl, 2rem);
+            padding-bottom: var(--spacing-md, 1rem);
+            border-bottom: 2px solid var(--accent-orange, #ff6b35);
         }
 
         .my-articles-header h1 {
+            font-family: var(--font-display, 'Oswald'), sans-serif;
             font-size: 2rem;
-            color: #2c3e50;
+            color: var(--text-primary, #f0f6fc);
+            text-transform: uppercase;
+            letter-spacing: 2px;
             margin: 0;
-        }
-
-        .alert {
-            padding: 15px;
-            border-radius: 4px;
-            margin-bottom: 20px;
-        }
-
-        .alert-success {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-
-        .no-articles {
-            text-align: center;
-            padding: 40px 20px;
-            background: #f8f9fa;
-            border-radius: 8px;
-        }
-
-        .no-articles p {
-            font-size: 1.1rem;
-            color: #6c757d;
-            margin-bottom: 20px;
-        }
-
-        .articles-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .article-card {
-            background: white;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            overflow: hidden;
-            transition: box-shadow 0.3s ease;
-        }
-
-        .article-card:hover {
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-
-        .article-card-image {
-            width: 100%;
-            height: 200px;
-            overflow: hidden;
-        }
-
-        .article-card-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .article-card-content {
-            padding: 15px;
-        }
-
-        .article-card-content h3 {
-            font-size: 1.1rem;
-            margin: 0 0 10px 0;
-            color: #2c3e50;
-        }
-
-        .article-resume {
-            color: #666;
-            font-size: 0.9rem;
-            line-height: 1.5;
-            margin-bottom: 10px;
-        }
-
-        .article-meta {
             display: flex;
-            gap: 10px;
-            margin-bottom: 15px;
-            font-size: 0.85rem;
+            align-items: center;
         }
 
-        .status {
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-weight: bold;
-        }
+        @media (max-width: 768px) {
+            .my-articles-container {
+                padding: var(--spacing-md, 1rem);
+            }
 
-        .status.published {
-            background-color: #d4edda;
-            color: #155724;
-        }
-
-        .status.draft {
-            background-color: #fff3cd;
-            color: #856404;
-        }
-
-        .views {
-            color: #6c757d;
-        }
-
-        .article-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 4px;
-            font-weight: bold;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            text-align: center;
-            transition: background-color 0.3s ease;
-        }
-
-        .btn-primary {
-            background-color: #3498db;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background-color: #2980b9;
-        }
-
-        .btn-secondary {
-            background-color: #95a5a6;
-            color: white;
-        }
-
-        .btn-secondary:hover {
-            background-color: #7f8c8d;
-        }
-
-        .btn-danger {
-            background-color: #e74c3c;
-            color: white;
-        }
-
-        .btn-danger:hover {
-            background-color: #c0392b;
-        }
-
-        .btn-small {
-            padding: 6px 12px;
-            font-size: 0.85rem;
+            .my-articles-header {
+                flex-direction: column;
+                gap: var(--spacing-md, 1rem);
+                text-align: center;
+            }
         }
     </style>
 @endsection
