@@ -54,7 +54,7 @@
                         <li class="member-item">
                             <span class="member-name">Leo Regniez</span>
                             <span class="member-separator">:</span>
-                            <span class="member-role">Développeur Frontend</span>
+                            <span class="member-role">Développeur Full-Stack</span>
                         </li>
                     </ul>
                 </div>
