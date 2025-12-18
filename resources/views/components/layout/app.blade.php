@@ -27,5 +27,94 @@
     </main>
 
     @include('components.footer')
+    
+    <script>
+        // Audio player functions
+        window.toggleAudio = function(articleId) {
+            const audio = document.getElementById(`audio-${articleId}`);
+            const playBtn = audio.parentElement.querySelector('.audio-play-btn');
+            const playIcon = playBtn.querySelector('.play-icon');
+            const pauseIcon = playBtn.querySelector('.pause-icon');
+            
+            if (audio.paused) {
+                document.querySelectorAll('audio').forEach(a => {
+                    if (a.id !== `audio-${articleId}` && !a.paused) {
+                        a.pause();
+                        const otherBtn = a.parentElement.querySelector('.audio-play-btn');
+                        otherBtn.querySelector('.play-icon').style.display = 'block';
+                        otherBtn.querySelector('.pause-icon').style.display = 'none';
+                    }
+                });
+                
+                audio.play();
+                playIcon.style.display = 'none';
+                pauseIcon.style.display = 'block';
+            } else {
+                audio.pause();
+                playIcon.style.display = 'block';
+                pauseIcon.style.display = 'none';
+            }
+        };
+
+        window.toggleMute = function(articleId) {
+            const audio = document.getElementById(`audio-${articleId}`);
+            const volumeBtn = audio.parentElement.querySelector('.audio-volume-btn');
+            const volumeIcon = volumeBtn.querySelector('.volume-icon');
+            const muteIcon = volumeBtn.querySelector('.mute-icon');
+            
+            audio.muted = !audio.muted;
+            
+            if (audio.muted) {
+                volumeIcon.style.display = 'none';
+                muteIcon.style.display = 'block';
+            } else {
+                volumeIcon.style.display = 'block';
+                muteIcon.style.display = 'none';
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('audio').forEach(audio => {
+                const articleId = audio.id.replace('audio-', '');
+                const progressBar = document.getElementById(`progress-${articleId}`);
+                const progressFill = document.getElementById(`progress-fill-${articleId}`);
+                const currentTime = document.getElementById(`current-time-${articleId}`);
+                const duration = document.getElementById(`duration-${articleId}`);
+                const playBtn = audio.parentElement.querySelector('.audio-play-btn');
+                const playIcon = playBtn?.querySelector('.play-icon');
+                const pauseIcon = playBtn?.querySelector('.pause-icon');
+                
+                function formatTime(seconds) {
+                    const mins = Math.floor(seconds / 60);
+                    const secs = Math.floor(seconds % 60);
+                    return `${mins}:${secs.toString().padStart(2, '0')}`;
+                }
+                
+                audio.addEventListener('timeupdate', function() {
+                    const progress = (audio.currentTime / audio.duration) * 100;
+                    if (progressFill) progressFill.style.width = progress + '%';
+                    if (currentTime) currentTime.textContent = formatTime(audio.currentTime);
+                });
+                
+                audio.addEventListener('loadedmetadata', function() {
+                    if (duration) duration.textContent = formatTime(audio.duration);
+                });
+                
+                if (progressBar) {
+                    progressBar.addEventListener('click', function(e) {
+                        const rect = progressBar.getBoundingClientRect();
+                        const percent = (e.clientX - rect.left) / rect.width;
+                        audio.currentTime = percent * audio.duration;
+                    });
+                }
+                
+                audio.addEventListener('ended', function() {
+                    if (playIcon) playIcon.style.display = 'block';
+                    if (pauseIcon) pauseIcon.style.display = 'none';
+                    if (progressFill) progressFill.style.width = '0%';
+                });
+            });
+        });
+    </script>
 </body>
 </html>
