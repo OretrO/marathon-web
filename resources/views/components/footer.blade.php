@@ -3,7 +3,7 @@
         <div class="footer-content">
             <div class="footer-section footer-brand">
                 <div class="footer-logo">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: #ffab40;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: orangered;">
                         <circle cx="5.5" cy="17.5" r="2.5"/>
                         <circle cx="17.5" cy="15.5" r="2.5"/>
                         <path d="M8 17V5l12-2v12"/>
