@@ -987,6 +987,25 @@ footer {
     transform: translateX(4px);
 }
 
+.article-buttons-group {
+    display: flex;
+    gap: var(--spacing-xs);
+    width: 100%;
+}
+
+.article-buttons-group .article-btn-detail {
+    flex: 1;
+    margin-top: 0;
+}
+
+.article-btn-edit {
+    background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%) !important;
+}
+
+.article-btn-edit:hover {
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4) !important;
+}
+
 /* ========== NO ARTICLES ========== */
 .no-articles {
     text-align: center;
