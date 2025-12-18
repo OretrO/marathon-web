@@ -93,11 +93,22 @@
                 <p>Déjà un compte ? <a href="{{ route('login') }}">Connectez-vous</a></p>
             </div>
 
-            <!-- Décoration musicale -->
+            <!-- Décoration musicale SVG -->
             <div class="auth-decoration">
-                <span class="note">♪</span>
-                <span class="note">♫</span>
-                <span class="note">♬</span>
+                <svg class="note note-1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="5.5" cy="17.5" r="2.5"/>
+                    <circle cx="17.5" cy="15.5" r="2.5"/>
+                    <path d="M8 17V5l12-2v12"/>
+                </svg>
+                <svg class="note note-2" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18V5l12-2v13"/>
+                    <circle cx="6" cy="18" r="3"/>
+                    <circle cx="18" cy="16" r="3"/>
+                </svg>
+                <svg class="note note-3" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="5.5" cy="17.5" r="2.5"/>
+                    <path d="M8 17V5l12-2v12"/>
+                </svg>
             </div>
         </div>
     </div>
@@ -112,20 +123,33 @@
         }
 
         .auth-card {
-            background: white;
+            background: linear-gradient(145deg, var(--dark-elevated, #0f2744) 0%, var(--blues-deep, #0f2744) 100%);
             border-radius: 20px;
-            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(37, 99, 235, 0.1);
             width: 100%;
             max-width: 420px;
             overflow: hidden;
             position: relative;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            animation: fadeInUp 0.5s ease-out;
         }
 
         .auth-header {
-            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
-            color: white;
+            background: linear-gradient(135deg, var(--blues-dark, #0a1628) 0%, var(--blues-primary, #1a4480) 100%);
+            color: var(--text-primary, #f0f6fc);
             padding: 2.5rem 2rem;
             text-align: center;
+            position: relative;
+        }
+
+        .auth-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-orange, #ff6b35), var(--accent-orange-light, #ff8c5a));
         }
 
         .auth-icon {
@@ -134,41 +158,53 @@
             justify-content: center;
             width: 70px;
             height: 70px;
-            background: rgba(255, 255, 255, 0.15);
+            background: linear-gradient(135deg, var(--blues-medium, #2563eb) 0%, var(--blues-light, #3b82f6) 100%);
             border-radius: 50%;
             margin-bottom: 1rem;
+            box-shadow: 0 0 30px rgba(37, 99, 235, 0.4);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(37, 99, 235, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(37, 99, 235, 0.6); }
         }
 
         .auth-icon svg {
-            color: #ffab40;
+            color: var(--accent-orange, #ff6b35);
         }
 
         .auth-header h1 {
-            font-family: 'Playfair Display', Georgia, serif;
+            font-family: var(--font-display, 'Oswald'), sans-serif;
             margin: 0 0 0.5rem 0;
             font-size: 1.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
         .auth-header p {
             margin: 0;
             opacity: 0.8;
             font-size: 0.95rem;
+            color: var(--text-secondary, #8b949e);
         }
 
         .error-messages {
             display: flex;
             gap: 0.75rem;
-            background: linear-gradient(135deg, #ffebee 0%, #fff5f5 100%);
-            color: #c62828;
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
             padding: 1rem 1.5rem;
             margin: 1.5rem 1.5rem 0;
             border-radius: 12px;
-            border: 1px solid #ef9a9a;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-left: 4px solid #ef4444;
         }
 
         .error-messages svg {
             flex-shrink: 0;
             margin-top: 2px;
+            color: #ef4444;
         }
 
         .error-messages p {
@@ -194,35 +230,36 @@
             gap: 0.5rem;
             font-weight: 600;
             margin-bottom: 0.5rem;
-            color: #424242;
+            color: var(--text-secondary, #8b949e);
         }
 
         .form-group label svg {
-            color: #e65100;
+            color: var(--accent-orange, #ff6b35);
         }
 
         .form-group input[type="text"],
         .form-group input[type="email"],
         .form-group input[type="password"] {
             padding: 0.875rem 1rem;
-            border: 2px solid #e0e0e0;
+            border: 2px solid var(--dark-border, #1e3a5f);
             border-radius: 10px;
             font-size: 1rem;
-            transition: all 0.25s ease;
-            background: #fafafa;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--dark-bg, #030712);
+            color: var(--text-primary, #f0f6fc);
         }
 
         .form-group input[type="text"]:focus,
         .form-group input[type="email"]:focus,
         .form-group input[type="password"]:focus {
             outline: none;
-            border-color: #3949ab;
-            background: white;
-            box-shadow: 0 0 0 4px rgba(57, 73, 171, 0.1);
+            border-color: var(--accent-orange, #ff6b35);
+            background: var(--dark-surface, #0a1628);
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.15);
         }
 
         .form-group input::placeholder {
-            color: #9e9e9e;
+            color: var(--text-muted, #6e7681);
         }
 
         .btn-submit {
@@ -230,43 +267,46 @@
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
-            background: linear-gradient(135deg, #e65100 0%, #ff6d00 100%);
-            color: white;
+            background: linear-gradient(135deg, var(--accent-orange, #ff6b35) 0%, var(--accent-orange-light, #ff8c5a) 100%);
+            color: var(--dark-bg, #030712);
             padding: 1rem;
             border: none;
             border-radius: 50px;
             font-weight: 600;
             font-size: 1rem;
+            font-family: var(--font-display, 'Oswald'), sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
             cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 15px rgba(230, 81, 0, 0.35);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.35);
         }
 
         .btn-submit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(230, 81, 0, 0.45);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.45);
         }
 
         .auth-footer {
             text-align: center;
             padding: 1.5rem 2rem 2rem;
-            border-top: 1px solid #e0e0e0;
+            border-top: 1px solid var(--dark-border, #1e3a5f);
         }
 
         .auth-footer p {
             margin: 0;
-            color: #757575;
+            color: var(--text-muted, #6e7681);
         }
 
         .auth-footer a {
-            color: #3949ab;
+            color: var(--blues-bright, #60a5fa);
             text-decoration: none;
             font-weight: 600;
             transition: color 0.2s ease;
         }
 
         .auth-footer a:hover {
-            color: #e65100;
+            color: var(--accent-orange, #ff6b35);
         }
 
         /* Décoration musicale */
@@ -282,33 +322,43 @@
 
         .auth-decoration .note {
             position: absolute;
-            font-size: 2rem;
-            opacity: 0.05;
-            color: #1a237e;
+            opacity: 0.08;
+            color: var(--blues-light, #3b82f6);
         }
 
-        .auth-decoration .note:nth-child(1) {
+        .auth-decoration .note-1 {
             top: 35%;
             right: 8%;
             animation: float 4s ease-in-out infinite;
         }
 
-        .auth-decoration .note:nth-child(2) {
+        .auth-decoration .note-2 {
             bottom: 25%;
             left: 6%;
             animation: float 4s ease-in-out infinite 1s;
         }
 
-        .auth-decoration .note:nth-child(3) {
+        .auth-decoration .note-3 {
             bottom: 40%;
             right: 12%;
             animation: float 4s ease-in-out infinite 2s;
-            color: #e65100;
+            color: var(--accent-orange, #ff6b35);
         }
 
         @keyframes float {
             0%, 100% { transform: translateY(0) rotate(0deg); }
             50% { transform: translateY(-10px) rotate(10deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         @media (max-width: 480px) {
