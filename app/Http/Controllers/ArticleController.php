@@ -37,7 +37,7 @@ class ArticleController extends Controller
         }
 
         // Récupérer les articles triés par date de création (les plus récents en premier)
-        $articles = $articlesQuery->orderBy('created_at', 'desc')->get();
+        $articles = $articlesQuery->orderBy('created_at', 'desc')->paginate(12);
 
         return view('articles.index', compact('articles', 'searchQuery'));
     }
