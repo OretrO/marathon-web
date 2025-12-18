@@ -65,3 +65,8 @@ Route::get('/rythmes/{rythme}', [CharacteristicController::class, 'byRythme'])->
 
 Route::get('/accessibilites', [CharacteristicController::class, 'indexAccessibilites'])->name('accessibilites.index');
 Route::get('/accessibilites/{accessibilite}', [CharacteristicController::class, 'byAccessibilite'])->name('accessibilites.show');
+
+// Conclusions (ajoutées)
+Route::get('/conclusions', [CharacteristicController::class, 'indexConclusions'])->name('conclusions.index');
+Route::get('/conclusions/{conclusion}', [CharacteristicController::class, 'byConclusion'])->name('conclusions.show');
+
