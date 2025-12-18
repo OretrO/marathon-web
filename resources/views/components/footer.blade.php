@@ -3,7 +3,7 @@
         <div class="footer-content">
             <div class="footer-section footer-brand">
                 <div class="footer-logo">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: #ffab40;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: orangered;">
                         <circle cx="5.5" cy="17.5" r="2.5"/>
                         <circle cx="17.5" cy="15.5" r="2.5"/>
                         <path d="M8 17V5l12-2v12"/>
@@ -125,63 +125,11 @@
                         <circle cx="12" cy="12" r="10"></circle>
                         <path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94"></path>
                     </svg>
-                    © 2025 Blues & Boy's. Tous droits réservés. Fait avec 
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#e65100" stroke="#e65100" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 4px; vertical-align: middle;">
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                    </svg>
-                    pour le Blues
+                    © 2025 Blues & Boy's. Tous droits réservés. Fait pour le Blues
                 </p>
             </div>
         </div>
     </div>
 </footer>
 
-<style>
-.footer-brand {
-    max-width: 300px;
-}
 
-.footer-logo {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-}
-
-.footer-brand-text {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #ffab40;
-}
-
-.footer-social {
-    display: flex;
-    gap: 0.75rem;
-    margin-top: 1.25rem;
-}
-
-.social-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    color: #9e9e9e;
-    transition: all 0.3s ease;
-}
-
-.social-link:hover {
-    background: #e65100;
-    color: white;
-    transform: translateY(-3px);
-}
-
-.footer-bottom-content {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-</style>

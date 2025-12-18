@@ -1,5 +1,8 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import 'components.css';
+@import 'articles.css';
+@import 'inline-styles.css';
 
 :root {
     /* Blues Palette - More Blue! */
@@ -530,73 +533,103 @@ body::before {
 }
 
 /* ========== MAIN CONTENT ========== */
+/* ========== BODY - FOND BLUES ATMOSPHÉRIQUE ========== */
+body {
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background: #030712;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Fond Blues bien visible avec dégradés */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(180deg, 
+            #0a1628 0%,
+            #0f2744 30%,
+            #1a4480 60%,
+            #0f2744 90%
+        ),
+        radial-gradient(ellipse at 20% 20%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(37, 99, 235, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Notes de musique flottantes */
+body::after {
+    content: '♪ ♫ ♬ 🎸 🎷 ♪ ♫ ♬';
+    position: fixed;
+    top: -100px;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 200px);
+    font-size: 60px;
+    color: rgba(255, 107, 53, 0.08);
+    letter-spacing: 200px;
+    line-height: 300px;
+    animation: floatNotes 40s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+    text-align: center;
+    overflow: hidden;
+}
+
+@keyframes floatNotes {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-200px) rotate(5deg); }
+}
+
+.main-content,
+header,
+footer {
+    position: relative;
+    z-index: 2;
+}
+
 .main-content {
     flex: 1;
-    max-width: 1600px;
+    max-width: 1400px;
     width: 100%;
     margin: 0 auto;
     padding: var(--spacing-xl);
 }
 
-/* ========== WELCOME SECTION - FLUID ========== */
+/* ========== WELCOME SECTION - TRANSPARENT ========== */
 .welcome-section {
-    background: linear-gradient(135deg, var(--blues-deep) 0%, var(--dark-surface) 50%, var(--blues-deep) 100%);
-    border: 1px solid rgba(37, 99, 235, 0.25);
-    border-radius: var(--radius-lg);
-    padding: var(--spacing-lg) var(--spacing-xl);
-    margin-bottom: var(--spacing-xl);
+    background: rgba(15, 39, 68, 0.15);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border: 1px solid rgba(255, 107, 53, 0.3);
+    border-radius: 24px;
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
     display: flex;
     align-items: center;
     gap: var(--spacing-xl);
     position: relative;
     overflow: hidden;
-    animation: slideUp 0.6s ease-out;
-    box-shadow: 0 0 80px rgba(37, 99, 235, 0.15);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.2),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.welcome-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--accent-orange), var(--accent-orange-light), var(--accent-orange));
-    background-size: 200% 100%;
-    animation: shimmer 3s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-}
-
-.welcome-section::after {
-    content: '';
-    position: absolute;
-    top: -50%;
-    right: -10%;
-    width: 300px;
-    height: 300px;
-    background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
-    pointer-events: none;
-    animation: float 6s ease-in-out infinite;
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-20px) rotate(5deg); }
+.welcome-section:hover {
+    transform: translateY(-2px);
+    background: rgba(15, 39, 68, 0.25);
+    border-color: rgba(255, 107, 53, 0.5);
 }
 
 .welcome-content {
@@ -612,24 +645,17 @@ body::before {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 65px;
-    height: 65px;
-    background: linear-gradient(135deg, var(--blues-medium) 0%, var(--blues-light) 50%, var(--accent-orange) 100%);
-    border-radius: var(--radius-md);
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.2) 0%, rgba(255, 140, 90, 0.1) 100%);
+    border-radius: 20px;
     flex-shrink: 0;
-    animation: pulse 2s ease-in-out infinite;
-    box-shadow: 0 0 30px rgba(37, 99, 235, 0.4);
-}
-
-@keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.4); }
-    50% { box-shadow: 0 0 20px 10px rgba(255, 107, 53, 0); }
+    box-shadow: 0 0 40px rgba(255, 107, 53, 0.3);
+    border: 1px solid rgba(255, 107, 53, 0.3);
 }
 
 .welcome-icon svg {
-    width: 32px;
-    height: 32px;
-    color: var(--dark-bg);
+    filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.5));
 }
 
 .welcome-text {
@@ -638,18 +664,20 @@ body::before {
 
 .welcome-section h1 {
     font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-weight: 600;
+    font-size: 2.2rem;
+    font-weight: 700;
     color: var(--text-primary);
-    margin-bottom: var(--spacing-xs);
-    letter-spacing: 1px;
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
 .welcome-section h1 .highlight {
-    background: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-orange-light) 100%);
+    background: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-orange-light) 50%, var(--accent-orange-bright) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(255, 107, 53, 0.3));
 }
 
 .welcome-subtitle,
@@ -695,83 +723,81 @@ body::before {
     height: 16px;
 }
 
-/* ========== ARTICLES SECTION ========== */
+/* ========== ARTICLES SECTION - TRANSPARENT ========== */
 .accueil-container-full {
     width: 100%;
 }
 
 .articles-section {
-    background: linear-gradient(180deg, var(--dark-surface) 0%, var(--blues-deep) 50%, var(--dark-elevated) 100%);
-    border: 1px solid rgba(37, 99, 235, 0.2);
-    padding: var(--spacing-xl);
-    border-radius: var(--radius-lg);
-    animation: fadeIn 0.8s ease-out 0.2s backwards;
-    box-shadow: 0 0 60px rgba(37, 99, 235, 0.1);
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: scale(0.98);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
+    background: transparent;
+    padding: 0;
+    margin-bottom: var(--spacing-xl);
 }
 
 .articles-section h2 {
     font-family: var(--font-display);
-    font-size: 1.3rem;
+    font-size: 2rem;
+    font-weight: 700;
     color: var(--text-primary);
-    margin-bottom: var(--spacing-xl);
-    padding-bottom: var(--spacing-sm);
-    border-bottom: 2px solid var(--accent-orange);
-    display: inline-block;
+    margin-bottom: var(--spacing-2xl);
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+}
+
+.section-header-accueil {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.section-icon {
+    filter: drop-shadow(0 0 10px rgba(255, 107, 53, 0.6));
 }
 
 .articles-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: var(--spacing-lg);
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--spacing-xl);
 }
 
-/* ========== ARTICLE CARD ========== */
-.article-card {
-    background: linear-gradient(145deg, var(--dark-elevated) 0%, var(--blues-deep) 100%);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    border: 1px solid rgba(37, 99, 235, 0.2);
-    transition: var(--transition-base);
-    display: flex;
-    flex-direction: column;
+.articles-content {
     position: relative;
-}
-
-.article-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(255, 107, 53, 0.05) 100%);
-    opacity: 0;
-    transition: var(--transition-base);
-    pointer-events: none;
     z-index: 1;
 }
 
-.article-card:hover {
-    transform: translateY(-8px);
-    border-color: var(--blues-medium);
+/* ========== ARTICLE CARD - TRANSPARENT ========== */
+.article-card {
+    background: rgba(10, 22, 40, 0.25);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 107, 53, 0.2);
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    opacity: 1 !important;
+    visibility: visible !important;
     box-shadow: 
-        0 20px 40px rgba(0, 0, 0, 0.4),
-        0 0 50px rgba(37, 99, 235, 0.2),
-        0 0 20px rgba(255, 107, 53, 0.1);
+        0 4px 20px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
 }
 
-.article-card:hover::before {
-    opacity: 1;
+.article-card:hover {
+    transform: translateY(-12px) scale(1.03);
+    background: rgba(15, 39, 68, 0.35);
+    border-color: rgba(255, 107, 53, 0.5);
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 107, 53, 0.4) inset,
+        0 0 50px rgba(255, 107, 53, 0.3);
 }
 
 .article-card-image {
@@ -786,12 +812,11 @@ body::before {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: var(--transition-slow);
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .article-card:hover .article-card-image img {
-    transform: scale(1.1);
-    filter: brightness(1.1);
+    transform: scale(1.08);
 }
 
 .article-card-image-placeholder {
@@ -801,32 +826,27 @@ body::before {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: var(--blues-light);
+    background: rgba(26, 68, 128, 0.1);
+    color: var(--blues-bright);
     font-size: 0.85rem;
     gap: var(--spacing-sm);
 }
 
-.article-card-image-placeholder svg {
-    width: 48px;
-    height: 48px;
-    opacity: 0.5;
-}
-
 .article-badge {
     position: absolute;
-    top: var(--spacing-md);
-    right: var(--spacing-md);
-    background: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-orange-light) 100%);
+    bottom: var(--spacing-md);
+    left: var(--spacing-md);
+    background: rgba(255, 107, 53, 0.95);
+    backdrop-filter: blur(10px);
     color: var(--dark-bg);
-    padding: var(--spacing-xs) var(--spacing-md);
+    padding: 6px 16px;
     font-family: var(--font-display);
-    font-size: 0.7rem;
-    font-weight: 600;
-    border-radius: var(--radius-xl);
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 20px;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
-    z-index: 2;
+    letter-spacing: 1.5px;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
 }
 
 .article-badge-draft {
@@ -965,6 +985,25 @@ body::before {
 
 .article-btn-detail:hover svg {
     transform: translateX(4px);
+}
+
+.article-buttons-group {
+    display: flex;
+    gap: var(--spacing-xs);
+    width: 100%;
+}
+
+.article-buttons-group .article-btn-detail {
+    flex: 1;
+    margin-top: 0;
+}
+
+.article-btn-edit {
+    background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%) !important;
+}
+
+.article-btn-edit:hover {
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4) !important;
 }
 
 /* ========== NO ARTICLES ========== */
@@ -1550,6 +1589,15 @@ textarea.form-control {
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: var(--spacing-xl);
     margin-bottom: var(--spacing-xl);
+}
+
+.footer-brand-text {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--accent-orange);
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
 .footer-section h3 {

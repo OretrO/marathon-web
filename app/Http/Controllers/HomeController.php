@@ -16,6 +16,9 @@ class HomeController extends Controller
 
         // 1. Charger les compteurs
         $user->loadCount(['suiveurs', 'suivis']);
+        
+        // Charger les likes avec la relation editeur pour éviter N+1 queries
+        $user->load(['likes.editeur']);
 
         // 2. Récupérer les articles récents (Uniquement ceux en ligne !)
         $articles = Article::where('en_ligne', true)

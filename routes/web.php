@@ -19,9 +19,9 @@ Route::get('/contact', function () {
     return view('contact');
 })->name("contact");
 
-Route::get('/test-vite', function () {
-    return view('test-vite');
-})->name("test-vite");
+Route::get('/wiki', function () {
+    return view('wiki');
+})->name("wiki");
 
 Route::get('/home', [HomeController::class, 'index'])
     ->middleware('auth') // On protège la route ici

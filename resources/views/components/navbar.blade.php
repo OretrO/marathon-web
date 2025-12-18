@@ -2,7 +2,7 @@
     <div class="navbar-container">
         <div class="navbar-brand">
             <a href="{{ route('accueil') }}" class="navbar-logo">
-                <img src="{{ asset('images/logo BB\'s avec typo.png') }}" alt="Blues & Boy's" class="navbar-logo-img">
+                <img src="{{ asset('images/logo-blues-boys-typo.png') }}" alt="Blues & Boy's" class="navbar-logo-img">
             </a>
         </div>
 
@@ -20,6 +20,9 @@
                     <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
                 </svg>
                 Articles
+            </a>
+            <a href="{{ route('wiki') }}" class="navbar-link">
+                Wiki
             </a>
 
             @auth
@@ -79,7 +82,7 @@
                     {{ Auth::user()->name }}
                 </span>
                 <form action="{{ route('logout') }}" method="post" style="display: inline;">
-                    @csrf
+                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
                     <button type="submit" class="navbar-link navbar-logout">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -121,66 +124,6 @@
         </div>
     </div>
 </nav>
-
-{{-- Garder les styles et le script que tu avais déjà à la fin du fichier --}}
-
-<style>
-/* Styles spécifiques navbar */
-.navbar-avatar {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    margin-right: 8px;
-    vertical-align: middle;
-}
-
-.navbar-user {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.navbar-add-btn {
-    background: var(--accent-orange, #ec510e) !important;
-    border-radius: 4px !important;
-    padding: 8px 16px !important;
-    color: white !important;
-}
-
-.navbar-add-btn:hover {
-    background: var(--accent-orange, #94340a) !important;
-}
-
-@media (max-width: 1024px) {
-    .navbar-menu-icon {
-        display: flex;
-    }
-    
-    .navbar-menu {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: linear-gradient(180deg, #4060b4 0%, #2818a3 100%);
-        flex-direction: column;
-        padding: 1rem;
-        gap: 0.5rem;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-    }
-    
-    .navbar-menu.active {
-        display: flex;
-    }
-    
-    .navbar-search {
-        order: -1;
-        margin-bottom: 0.5rem;
-    }
-}
-</style>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {

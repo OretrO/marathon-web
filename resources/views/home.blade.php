@@ -36,7 +36,7 @@
                 @auth
                     @if(auth()->id() !== $user->id)
                         <form action="{{ route('users.follow', $user) }}" method="POST">
-                            @csrf
+                            <input type="hidden" name="_token" value="{{ csrf_token() }}">
                             @if($user->estSuiviPar(auth()->id()))
                                 <button type="submit" class="btn btn-secondary">Ne plus suivre</button>
                             @else
@@ -85,7 +85,7 @@
                                 </div>
 
                                 <form action="{{ route('users.follow', $simUser) }}" method="POST">
-                                    @csrf
+                                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
                                     @if($simUser->estSuiviPar(auth()->id()))
                                         <button type="submit" class="btn btn-secondary" style="width: 100%; padding: 0.5rem; font-size: 0.75rem;">Suivi</button>
                                     @else
@@ -103,58 +103,38 @@
             {{-- COLONNE DROITE : ARTICLES FAVORIS --}}
             <div class="articles-content">
                 <div class="articles-header">
-                    <h1>Articles favoris ❤️</h1>
+                    <h1>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="var(--accent-orange)" stroke="var(--accent-orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px; vertical-align: middle;">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        Articles favoris
+                    </h1>
                     <span class="badge badge-warning">{{ $user->likes->where('en_ligne', true)->count() }} Articles</span>
                 </div>
 
-                <div class="articles-grid">
-                    @forelse($user->likes->where('en_ligne', true) as $article)
-                        <article class="article-card">
-                            {{-- Image --}}
-                            <div class="article-card-image">
-                                @if($article->image)
-                                    <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}">
-                                @else
-                                    <div class="article-card-image-placeholder">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                                        <span>Sans image</span>
-                                    </div>
-                                @endif
-                                <div class="article-badge">Favori</div>
-                            </div>
+                @php
+                    $likesEnLigne = $user->likes->where('en_ligne', true);
+                    $nbLikes = $likesEnLigne->count();
+                @endphp
 
-                            {{-- Contenu --}}
-                            <div class="article-card-content">
-                                <h3 class="article-card-title">{{ $article->titre }}</h3>
-
-                                <div class="article-card-resume">
-                                    {{ Str::limit(strip_tags(Str::markdown($article->contenu ?? '')), 100) }}
-                                </div>
-
-                                <div class="article-card-meta">
-                                    <div class="article-meta-item">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                                        <span class="article-meta-label">{{ $article->user->name ?? 'Anonyme' }}</span>
-                                    </div>
-                                    <div class="article-meta-item">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                                        <span>{{ $article->created_at->format('d/m/Y') }}</span>
-                                    </div>
-                                </div>
-
-                                <a href="{{ route('articles.show', $article) }}" class="article-btn-detail">
-                                    Lire l'article
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                                </a>
-                            </div>
-                        </article>
-                    @empty
-                        <div class="no-articles" style="grid-column: 1 / -1;">
-                            <p>Vous n'avez pas encore aimé d'articles.</p>
-                            <a href="{{ route('articles.index') }}" class="btn btn-primary mt-2">Explorer les articles</a>
-                        </div>
-                    @endforelse
-                </div>
+                @if($nbLikes === 0)
+                    <div class="bb-empty-state">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        <h3>Aucun article favori</h3>
+                        <p>Vous n'avez pas encore aimé d'articles publiés.</p>
+                        <a href="{{ route('articles.index') }}" class="bb-btn bb-btn-primary">
+                            Explorer les articles
+                        </a>
+                    </div>
+                @else
+                    <div class="articles-list">
+                        @foreach($likesEnLigne as $article)
+                            @include('components.card-article', ['article' => $article])
+                        @endforeach
+                    </div>
+                @endif
             </div>
 
         </div> {{-- Fin accueil-container --}}
