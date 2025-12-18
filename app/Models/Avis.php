@@ -9,7 +9,22 @@ class Avis extends Model
 
     protected $table = 'avis';
 
-    protected $guarded = [];
+    /**
+     * Les attributs qui peuvent être assignés en masse.
+     */
+    protected $fillable = [
+        'contenu',
+        'user_id',
+        'article_id',
+    ];
+
+    /**
+     * Les attributs qui doivent être castés.
+     */
+    protected $casts = [
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
 
     public function user() {
         return $this->belongsTo(User::class);

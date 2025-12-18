@@ -10,6 +10,12 @@
                         <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
                     Rythmes
+                @elseif($type === 'conclusion')
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 12px; color: var(--accent-orange);">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9 12l2 2 4-4"></path>
+                    </svg>
+                    Conclusions
                 @else
                     <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 12px; color: var(--accent-orange);">
                         <circle cx="12" cy="12" r="10"></circle>
@@ -46,6 +52,19 @@
                                 <polyline points="9 18 15 12 9 6"></polyline>
                             </svg>
                         </a>
+                    @elseif($type === 'conclusion')
+                        <a href="{{ route('conclusions.show', $it->id) }}" class="characteristic-card">
+                            <div class="characteristic-card__icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M9 12l2 2 4-4"></path>
+                                </svg>
+                            </div>
+                            <span class="characteristic-card__text">{{ $it->texte }}</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="characteristic-card__arrow">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </a>
                     @else
                         <a href="{{ route('accessibilites.show', $it->id) }}" class="characteristic-card">
                             <div class="characteristic-card__icon">
@@ -69,4 +88,3 @@
 
     
 @endsection
-

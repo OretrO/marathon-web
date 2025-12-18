@@ -19,10 +19,6 @@ Route::get('/contact', function () {
     return view('contact');
 })->name("contact");
 
-Route::get('/wiki', function () {
-    return view('wiki');
-})->name("wiki");
-
 Route::get('/home', [HomeController::class, 'index'])
     ->middleware('auth') // On protège la route ici
     ->name("home");
@@ -69,3 +65,13 @@ Route::get('/rythmes/{rythme}', [CharacteristicController::class, 'byRythme'])->
 
 Route::get('/accessibilites', [CharacteristicController::class, 'indexAccessibilites'])->name('accessibilites.index');
 Route::get('/accessibilites/{accessibilite}', [CharacteristicController::class, 'byAccessibilite'])->name('accessibilites.show');
+
+// Conclusions (ajoutées)
+Route::get('/conclusions', [CharacteristicController::class, 'indexConclusions'])->name('conclusions.index');
+Route::get('/conclusions/{conclusion}', [CharacteristicController::class, 'byConclusion'])->name('conclusions.show');
+
+
+// Wiki
+Route::get('/wiki', function () {
+    return view('wiki');
+})->name("wiki");

@@ -157,25 +157,51 @@ class UserProfileController extends Controller
     public function update(Request $request, User $user)
     {
         if (! auth()->check() || auth()->id() !== $user->id) {
-            return $request->wantsJson()
-                ? response()->json(['message' => 'Forbidden'], 403)
-                : redirect()->back()->with('error', 'Vous n\'êtes pas autorisé à modifier ce profil.');
+            abort(403, 'Vous n\'êtes pas autorisé à modifier ce profil.');
         }
 
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'avatar' => ['nullable', 'file', 'image', 'max:5120'],
-            'avatar_url' => ['nullable', 'url', 'max:1024'],
-        ]);
+        $rules = [
+            'name' => 'required|string|min:2|max:255|unique:users,name,' . $user->id,
+            'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+            'avatar_url' => 'nullable|url|max:500',
+        ];
 
+        $messages = [
+            'name.required' => 'Le nom est obligatoire.',
+            'name.min' => 'Le nom doit contenir au moins 2 caractères.',
+            'name.max' => 'Le nom ne peut pas dépasser 255 caractères.',
+            'name.unique' => 'Ce nom est déjà utilisé.',
+            'avatar.image' => 'Le fichier doit être une image.',
+            'avatar.mimes' => 'L\'avatar doit être au format: jpeg, png, jpg, gif ou webp.',
+            'avatar.max' => 'L\'avatar ne peut pas dépasser 2 Mo.',
+            'avatar_url.url' => 'L\'URL de l\'avatar n\'est pas valide.',
+            'avatar_url.max' => 'L\'URL ne peut pas dépasser 500 caractères.',
+        ];
 
+        $data = $request->validate($rules, $messages);
+
+        // Sanitiser le nom
+        $data['name'] = strip_tags(trim($data['name']));
+
+        // Gérer l'avatar : upload ou URL
         if ($request->hasFile('avatar')) {
-            $path = $request->file('avatar')->store('images');
+            // Supprimer l'ancien avatar si il existe et n'est pas une URL externe
+            if ($user->avatar && !filter_var($user->avatar, FILTER_VALIDATE_URL)) {
+                $oldAvatarPath = public_path(ltrim($user->avatar, '/'));
+                if (file_exists($oldAvatarPath)) {
+                    @unlink($oldAvatarPath);
+                }
+            }
 
-            $avatarPath = '/storage/' . $path ;
-            $user->avatar = $avatarPath;
+            $avatar = $request->file('avatar');
+            $avatarName = 'avatar_' . $user->id . '_' . time() . '.' . $avatar->getClientOriginalExtension();
+            $avatar->storeAs('public/images', $avatarName);
+            $user->avatar = '/storage/images/' . $avatarName;
         } elseif (!empty($data['avatar_url'])) {
-            $user->avatar = $data['avatar_url'];
+            // Valider que l'URL est sûre
+            if (filter_var($data['avatar_url'], FILTER_VALIDATE_URL)) {
+                $user->avatar = $data['avatar_url'];
+            }
         }
 
         // Mettre à jour le nom
@@ -184,7 +210,7 @@ class UserProfileController extends Controller
 
         if ($request->wantsJson()) {
             return response()->json([
-                'message' => 'Profile updated',
+                'message' => 'Profil mis à jour avec succès',
                 'user' => [
                     'id' => $user->id,
                     'name' => $user->name,
@@ -192,7 +218,8 @@ class UserProfileController extends Controller
                 ],
             ]);
         }
-        return redirect()->back()->with('status', 'Profil mis à jour');
+
+        return redirect()->back()->with('success', 'Profil mis à jour avec succès !');
     }
 }
 
