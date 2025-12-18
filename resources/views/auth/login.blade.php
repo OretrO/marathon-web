@@ -41,7 +41,7 @@
                         </svg>
                         Email
                     </label>
-                    <input type="email" id="email" name="email" required placeholder="votre@email.com" value="{{ old('email') }}" autocomplete="off"/>
+                    <input type="email" id="email" name="email" required placeholder="votre@email.com" value="{{ old('email') }}" autocomplete="off">
                 </div>
 
                 <div class="form-group">
@@ -52,11 +52,11 @@
                         </svg>
                         Mot de passe
                     </label>
-                    <input type="password" id="password" name="password" required placeholder="••••••••" autocomplete="new-password"/>
+                    <input type="password" id="password" name="password" required placeholder="••••••••" autocomplete="new-password">
                 </div>
 
                 <div class="form-group checkbox">
-                    <input type="checkbox" id="remember" name="remember"/>
+                    <input type="checkbox" id="remember" name="remember">
                     <label for="remember">Se souvenir de moi</label>
                 </div>
 

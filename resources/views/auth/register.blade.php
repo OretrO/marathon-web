@@ -42,7 +42,7 @@
                         </svg>
                         Nom
                     </label>
-                    <input type="text" id="name" name="name" required placeholder="Votre nom" value="{{ old('name') }}"/>
+                    <input type="text" id="name" name="name" required placeholder="Votre nom" value="{{ old('name') }}">
                 </div>
 
                 <div class="form-group">
@@ -53,7 +53,7 @@
                         </svg>
                         Email
                     </label>
-                    <input type="email" id="email" name="email" required placeholder="votre@email.com" value="{{ old('email') }}"/>
+                    <input type="email" id="email" name="email" required placeholder="votre@email.com" value="{{ old('email') }}">
                 </div>
 
                 <div class="form-group">
@@ -64,7 +64,7 @@
                         </svg>
                         Mot de passe
                     </label>
-                    <input type="password" id="password" name="password" required placeholder="••••••••"/>
+                    <input type="password" id="password" name="password" required placeholder="••••••••">
                 </div>
 
                 <div class="form-group">
@@ -75,7 +75,7 @@
                         </svg>
                         Confirmer le mot de passe
                     </label>
-                    <input type="password" id="password_confirmation" name="password_confirmation" required placeholder="••••••••"/>
+                    <input type="password" id="password_confirmation" name="password_confirmation" required placeholder="••••••••">
                 </div>
 
                 <button type="submit" class="btn-submit">
