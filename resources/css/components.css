@@ -2540,3 +2540,158 @@ select.form-control option {
         display: none;
     }
 }
+
+/* ========================================
+   AUDIO PLAYER DANS LES CARTES
+======================================== */
+
+.article-audio-player {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+    border: 2px solid rgba(255, 107, 53, 0.2);
+    border-radius: 12px;
+    padding: 0.875rem 1rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.article-audio-player:hover {
+    border-color: rgba(255, 107, 53, 0.4);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+}
+
+/* Bouton play/pause */
+.audio-play-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.audio-play-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(255, 107, 53, 0.4);
+}
+
+.audio-play-btn:active {
+    transform: scale(0.95);
+}
+
+.audio-play-btn svg {
+    color: white;
+}
+
+/* Progress container */
+.audio-progress-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.audio-progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(96, 165, 250, 0.2);
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.audio-progress-bar:hover {
+    height: 8px;
+}
+
+.audio-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b35 0%, #f7931e 100%);
+    width: 0%;
+    transition: width 0.1s linear;
+    border-radius: 3px;
+    position: relative;
+}
+
+.audio-progress-fill::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.audio-progress-bar:hover .audio-progress-fill::after {
+    opacity: 1;
+}
+
+/* Time display */
+.audio-time {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-family: 'Inter', monospace;
+}
+
+/* Bouton volume */
+.audio-volume-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(96, 165, 250, 0.1);
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.audio-volume-btn:hover {
+    background: rgba(96, 165, 250, 0.2);
+    border-color: var(--accent-cyan);
+}
+
+.audio-volume-btn svg {
+    color: var(--accent-cyan);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .article-audio-player {
+        padding: 0.75rem;
+        gap: 0.5rem;
+    }
+
+    .audio-play-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .audio-volume-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    .audio-time {
+        font-size: 0.7rem;
+    }
+}

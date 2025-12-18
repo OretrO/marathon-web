@@ -78,6 +78,44 @@
         </div>
 
         <div class="article-card-footer">
+            @if($article->media)
+                <div class="article-audio-player">
+                    <audio id="audio-{{ $article->id }}" preload="metadata">
+                        <source src="{{ asset($article->media) }}" type="audio/mpeg">
+                    </audio>
+                    <button class="audio-play-btn" onclick="toggleAudio({{ $article->id }})">
+                        <svg class="play-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        <svg class="pause-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                            <rect x="6" y="4" width="4" height="16"></rect>
+                            <rect x="14" y="4" width="4" height="16"></rect>
+                        </svg>
+                    </button>
+                    <div class="audio-progress-container">
+                        <div class="audio-progress-bar" id="progress-{{ $article->id }}">
+                            <div class="audio-progress-fill" id="progress-fill-{{ $article->id }}"></div>
+                        </div>
+                        <div class="audio-time">
+                            <span id="current-time-{{ $article->id }}">0:00</span>
+                            <span class="audio-time-separator"> - </span>
+                            <span id="duration-{{ $article->id }}">0:00</span>
+                        </div>
+                    </div>
+                    <button class="audio-volume-btn" onclick="toggleMute({{ $article->id }})">
+                        <svg class="volume-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        </svg>
+                        <svg class="mute-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <line x1="23" y1="9" x2="17" y2="15"></line>
+                            <line x1="17" y1="9" x2="23" y2="15"></line>
+                        </svg>
+                    </button>
+                </div>
+            @endif
+            
             @if($article->rythme)
                 <a href="{{ route('rythmes.show', $article->rythme->id) }}" class="article-tag">
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
