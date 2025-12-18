@@ -21,6 +21,9 @@
                 </svg>
                 Articles
             </a>
+            <a href="{{ route('wiki') }}" class="navbar-link">
+                Wiki
+            </a>
 
             @auth
                 <a href="{{ route('articles.create') }}" class="navbar-link navbar-add-btn">

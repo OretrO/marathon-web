@@ -70,3 +70,4 @@ Route::get('/accessibilites/{accessibilite}', [CharacteristicController::class, 
 Route::get('/conclusions', [CharacteristicController::class, 'indexConclusions'])->name('conclusions.index');
 Route::get('/conclusions/{conclusion}', [CharacteristicController::class, 'byConclusion'])->name('conclusions.show');
 
+
