@@ -1572,7 +1572,7 @@ textarea.form-control {
     margin-bottom: var(--spacing-xl);
 }
 
-.footer-section footer-brand {
+.footer-brand-text {
     font-family: var(--font-display);
     font-size: 1rem;
     margin-bottom: var(--spacing-md);

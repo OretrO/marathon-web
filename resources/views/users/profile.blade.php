@@ -15,11 +15,11 @@
                 <div class="profile-stats">
                     <div class="stat">
                         <span class="stat-value">{{ $user['followers_count'] }}</span>
-                        <span class="stat-label">Followers</span>
+                        <span class="stat-label">Abonnées</span>
                     </div>
                     <div class="stat">
                         <span class="stat-value">{{ $user['following_count'] }}</span>
-                        <span class="stat-label">Following</span>
+                        <span class="stat-label">Abonnement</span>
                     </div>
                 </div>
             </div>
