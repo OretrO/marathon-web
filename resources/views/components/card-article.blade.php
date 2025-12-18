@@ -1,7 +1,9 @@
 <div class="article-card">
     <div class="article-card-image">
         @if($article->image)
-            <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}" />
+            <img src="{{ asset($article->image) }}" 
+                 alt="{{ $article->titre }}" 
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'article-card-image-placeholder\'><svg xmlns=\'http://www.w3.org/2000/svg\' width=\'48\' height=\'48\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><circle cx=\'5.5\' cy=\'17.5\' r=\'2.5\'/><circle cx=\'17.5\' cy=\'15.5\' r=\'2.5\'/><path d=\'M8 17V5l12-2v12\'/><path d=\'M8 8l12-2\'/></svg><span>Image non disponible</span></div>';" />
         @else
             <div class="article-card-image-placeholder">
                 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -63,8 +65,14 @@
                     $dislikes = App\Models\Like::where('article_id', $article->id)->where('nature', 0)->count();
                 @endphp
                 <span class="article-likes-badge">
-                    👍 <span class="like-count-card">{{ $likes }}</span>
-                    👎 <span class="dislike-count-card">{{ $dislikes }}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-like">
+                        <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+                    </svg>
+                    <span class="like-count-card">{{ $likes }}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-dislike">
+                        <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"></path>
+                    </svg>
+                    <span class="dislike-count-card">{{ $dislikes }}</span>
                 </span>
             </div>
         </div>
@@ -108,22 +116,26 @@
     align-items: center;
     gap: 0.35rem;
     padding: 0.35rem 0.75rem;
-    background: #e8eaf6;
-    color: #3949ab;
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--blues-soft, #93c5fd);
     font-size: 0.8rem;
     font-weight: 500;
     border-radius: 20px;
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(59, 130, 246, 0.3);
 }
 
 .article-tag:hover {
-    background: #3949ab;
+    background: var(--blues-medium, #2563eb);
     color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
 }
 
 .article-tag svg {
     opacity: 0.7;
+    transition: opacity 0.2s;
 }
 
 .article-tag:hover svg {
@@ -137,7 +149,7 @@
 }
 
 .article-meta-item svg {
-    color: #e65100;
+    color: var(--accent-orange, #ff6b35);
 }
 
 .article-btn-detail {
@@ -147,7 +159,7 @@
 }
 
 .article-btn-detail svg {
-    transition: transform 0.2s ease;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .article-btn-detail:hover svg {
@@ -157,21 +169,30 @@
 .article-likes-badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
     padding: 0.35rem 0.75rem;
     background: rgba(15, 39, 68, 0.6);
     border-radius: 16px;
     font-weight: 600;
     font-size: 0.85rem;
-    border: 1px solid #1e3a5f;
-    transition: all 0.2s ease;
-    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--blues-soft, #93c5fd);
 }
 
 .article-likes-badge:hover {
     background: rgba(26, 68, 128, 0.8);
-    border-color: #3b82f6;
-    box-shadow: 0 0 12px rgba(59, 130, 246, 0.2);
+    border-color: var(--blues-light, #3b82f6);
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.25);
+    transform: scale(1.02);
+}
+
+.article-likes-badge .icon-like {
+    color: var(--blues-bright, #60a5fa);
+}
+
+.article-likes-badge .icon-dislike {
+    color: var(--accent-orange-light, #ff8c5a);
 }
 
 .like-count-card,

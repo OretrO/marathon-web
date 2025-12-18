@@ -152,7 +152,7 @@
     font-family: 'Playfair Display', Georgia, serif;
     font-size: 1.5rem;
     font-weight: 700;
-    color: #ffab40;
+    color: orangered;
 }
 
 .footer-social {
