@@ -6,7 +6,22 @@ use Illuminate\Database\Eloquent\Model;
 
 class Like extends Model
 {
-    protected $guarded = [];
+    /**
+     * Les attributs qui peuvent être assignés en masse.
+     */
+    protected $fillable = [
+        'user_id',
+        'article_id',
+        'nature',
+    ];
+
+    /**
+     * Les attributs qui doivent être castés.
+     */
+    protected $casts = [
+        'nature' => 'integer',
+    ];
+
     public $timestamps = false;
 
     public function user()
