@@ -16,13 +16,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
     @vite(["resources/css/normalize.css", "resources/css/app.css", "resources/js/app.js"])
-    
-    <style>
-        /* Smooth page transitions */
-        .main-content {
-            animation: fadeInUp 0.5s ease-out;
-        }
-    </style>
 </head>
 <body>
     @include('components.navbar')

@@ -56,43 +56,5 @@
         @endif
     </div>
 
-    <style>
-        .my-articles-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: var(--spacing-xl, 2rem);
-        }
-
-        .my-articles-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: var(--spacing-xl, 2rem);
-            padding-bottom: var(--spacing-md, 1rem);
-            border-bottom: 2px solid var(--accent-orange, #ff6b35);
-        }
-
-        .my-articles-header h1 {
-            font-family: var(--font-display, 'Oswald'), sans-serif;
-            font-size: 2rem;
-            color: var(--text-primary, #f0f6fc);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin: 0;
-            display: flex;
-            align-items: center;
-        }
-
-        @media (max-width: 768px) {
-            .my-articles-container {
-                padding: var(--spacing-md, 1rem);
-            }
-
-            .my-articles-header {
-                flex-direction: column;
-                gap: var(--spacing-md, 1rem);
-                text-align: center;
-            }
-        }
-    </style>
+    
 @endsection

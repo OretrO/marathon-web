@@ -35,28 +35,6 @@
         </div>
     </div>
 
-    <style>
-        .section-header-accueil {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: var(--spacing-xl, 2rem);
-            padding-bottom: var(--spacing-md, 1rem);
-            border-bottom: 2px solid var(--accent-orange, #ff6b35);
-        }
-
-        .section-header-accueil h2 {
-            font-family: var(--font-display, 'Oswald'), sans-serif;
-            font-size: 1.5rem;
-            color: var(--text-primary, #f0f6fc);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin: 0;
-        }
-
-        .section-icon {
-            color: var(--accent-orange, #ff6b35);
-        }
-    </style>
+    
 @endsection
 

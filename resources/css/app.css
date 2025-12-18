@@ -2,6 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 @import 'components.css';
 @import 'articles.css';
+@import 'inline-styles.css';
 
 :root {
     /* Blues Palette - More Blue! */

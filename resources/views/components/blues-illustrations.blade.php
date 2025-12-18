@@ -91,32 +91,4 @@
 </svg>
 
 {{-- Styles pour les illustrations --}}
-<style>
-    .blues-illustration {
-        width: 100%;
-        height: auto;
-        max-width: 200px;
-        animation: float 6s ease-in-out infinite;
-        filter: drop-shadow(0 0 10px rgba(249, 169, 60, 0.3));
-    }
 
-    .blues-saxophone {
-        animation-delay: 0s;
-    }
-
-    .blues-guitar {
-        animation-delay: 2s;
-    }
-
-    .blues-notes {
-        animation-delay: 4s;
-    }
-
-    /* Utilisation dans les placeholders d'images */
-    .article-card-image-placeholder .blues-illustration,
-    .welcome-section .blues-illustration {
-        display: block;
-        margin: 0 auto;
-        opacity: 0.6;
-    }
-</style>
