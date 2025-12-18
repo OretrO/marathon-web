@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Article;
-use App\Models\User;        // N'oubliez pas d'importer ces modèles
+use App\Models\User;
 use App\Models\Rythme;
 use App\Models\Accessibilite;
 use App\Models\Conclusion;
@@ -53,7 +53,6 @@ class ArticlesSeeder extends Seeder {
         // ---------------------------------------------------
         // BOUCLE DES 50 ARTICLES
         // ---------------------------------------------------
-        // AJOUT DES ACCOLADES { ICI
         for($i = 1; $i <= 50; $i++) {
 
             $numImage = $faker->numberBetween(1, 15);
@@ -72,10 +71,10 @@ class ArticlesSeeder extends Seeder {
                 "accessibilite_id" => $faker->numberBetween(1, 5),
                 "conclusion_id" => $faker->numberBetween(1, 5),
 
-                "en_ligne" => $faker->boolean(80), // Plus propre que numberBetween(0,1)
+                "en_ligne" => $faker->boolean(80),
                 "nb_vues" => $faker->numberBetween(0, 500),
             ]);
 
-        } // FERMETURE DE L'ACCOLADE ICI
+        }
     }
 }
