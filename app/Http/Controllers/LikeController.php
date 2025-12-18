@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Article;
 use App\Models\Like;
 use App\Models\User;
+use App\Notifications\ArticleLiked;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -62,6 +63,11 @@ class LikeController extends Controller
                 'article_id' => $article->id,
                 'nature' => $nature,
             ]);
+
+            // Envoyer une notification à l'auteur si ce n'est pas lui qui like
+            if ($article->user_id !== $user->id) {
+                $article->editeur->notify(new ArticleLiked($article, $user));
+            }
         }
 
         // Récupérer les compteurs à jour
