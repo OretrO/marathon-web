@@ -100,20 +100,46 @@ class UserProfileController extends Controller
             $response['drafts'] = $drafts;
             $response['following_list'] = $followingList;
 
-            // Récupérer les notifications non lues sur les nouveaux articles
+            // Récupérer les notifications non lues (tous types)
             $notifications = $user->unreadNotifications()
-                ->where('type', 'App\Notifications\NewArticlePublished')
                 ->take(10)
                 ->get()
                 ->map(function ($n) {
-                    return [
-                        'id' => $n->id,
-                        'article_id' => $n->data['article_id'],
-                        'article_title' => $n->data['article_title'],
-                        'article_excerpt' => $n->data['article_excerpt'],
-                        'author_name' => $n->data['author_name'],
-                        'created_at' => $n->created_at->diffForHumans(),
-                    ];
+                    $notifType = class_basename($n->type);
+
+                    if ($notifType === 'NewArticlePublished') {
+                        return [
+                            'id' => $n->id,
+                            'type' => 'article',
+                            'article_id' => $n->data['article_id'],
+                            'article_title' => $n->data['article_title'],
+                            'article_excerpt' => $n->data['article_excerpt'],
+                            'author_name' => $n->data['author_name'],
+                            'message' => $n->data['author_name'] . ' a publié un nouvel article',
+                            'created_at' => $n->created_at->diffForHumans(),
+                        ];
+                    } elseif ($notifType === 'ArticleLiked') {
+                        return [
+                            'id' => $n->id,
+                            'type' => 'like',
+                            'article_id' => $n->data['article_id'],
+                            'article_title' => $n->data['article_title'],
+                            'user_name' => $n->data['user_name'],
+                            'message' => $n->data['message'],
+                            'created_at' => $n->created_at->diffForHumans(),
+                        ];
+                    } elseif ($notifType === 'ArticleCommented') {
+                        return [
+                            'id' => $n->id,
+                            'type' => 'comment',
+                            'article_id' => $n->data['article_id'],
+                            'article_title' => $n->data['article_title'],
+                            'user_name' => $n->data['user_name'],
+                            'comment_excerpt' => $n->data['comment_excerpt'],
+                            'message' => $n->data['message'],
+                            'created_at' => $n->created_at->diffForHumans(),
+                        ];
+                    }
                 });
 
             $response['notifications'] = $notifications;

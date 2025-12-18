@@ -265,14 +265,14 @@
         @endauth
 
         @if(!empty($notifications) && count($notifications) > 0)
-        <!-- Nouveaux articles des personnes suivies -->
+        <!-- Notifications -->
         <section class="profile-section">
             <div class="section-header">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                     <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                 </svg>
-                <h2>Nouveaux articles</h2>
+                <h2>Notifications</h2>
                 <span class="notification-badge">{{ count($notifications) }}</span>
             </div>
             <div class="section-content">
@@ -281,9 +281,24 @@
                         <a href="{{ route('articles.show', $notif['article_id']) }}" class="notification-item">
                             <div class="notification-dot"></div>
                             <div class="notification-content">
-                                <p class="notification-author">{{ $notif['author_name'] }} a publié un nouvel article</p>
-                                <h4 class="notification-title">{{ $notif['article_title'] }}</h4>
-                                <p class="notification-excerpt">{{ $notif['article_excerpt'] }}</p>
+                                @if($notif['type'] === 'article')
+                                    <p class="notification-author">{{ $notif['author_name'] }} a publié un nouvel article</p>
+                                    <h4 class="notification-title">{{ $notif['article_title'] }}</h4>
+                                    <p class="notification-excerpt">{{ $notif['article_excerpt'] }}</p>
+                                @elseif($notif['type'] === 'like')
+                                    <p class="notification-author">{{ $notif['user_name'] }} a aimé votre article</p>
+                                    <h4 class="notification-title">{{ $notif['article_title'] }}</h4>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display: inline; margin-right: 5px;">
+                                        <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+                                    </svg>
+                                @elseif($notif['type'] === 'comment')
+                                    <p class="notification-author">{{ $notif['user_name'] }} a commenté votre article</p>
+                                    <h4 class="notification-title">{{ $notif['article_title'] }}</h4>
+                                    <p class="notification-excerpt">{{ $notif['comment_excerpt'] }}</p>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline; margin-right: 5px;">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                    </svg>
+                                @endif
                                 <span class="notification-time">{{ $notif['created_at'] }}</span>
                             </div>
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="notification-arrow">
