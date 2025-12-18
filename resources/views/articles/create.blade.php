@@ -110,7 +110,14 @@
                     @error('texte')
                         <span class="error-message">{{ $message }}</span>
                     @enderror
-                    <p class="form-hint">💡 Vous pouvez utiliser le format Markdown pour mettre en forme votre texte.</p>
+                    <p class="form-hint">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-orange);">
+                            <path d="M9 18h6"></path>
+                            <path d="M10 22h4"></path>
+                            <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+                        </svg>
+                        Vous pouvez utiliser le format Markdown pour mettre en forme votre texte.
+                    </p>
                 </div>
             </div>
 
