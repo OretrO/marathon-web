@@ -3,7 +3,7 @@
         <div class="footer-content">
             <div class="footer-section footer-brand">
                 <div class="footer-logo">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: #ffab40;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: orangered;">
                         <circle cx="5.5" cy="17.5" r="2.5"/>
                         <circle cx="17.5" cy="15.5" r="2.5"/>
                         <path d="M8 17V5l12-2v12"/>
@@ -136,52 +136,4 @@
     </div>
 </footer>
 
-<style>
-.footer-brand {
-    max-width: 300px;
-}
 
-.footer-logo {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-}
-
-.footer-brand-text {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #ffab40;
-}
-
-.footer-social {
-    display: flex;
-    gap: 0.75rem;
-    margin-top: 1.25rem;
-}
-
-.social-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    color: #9e9e9e;
-    transition: all 0.3s ease;
-}
-
-.social-link:hover {
-    background: #e65100;
-    color: white;
-    transform: translateY(-3px);
-}
-
-.footer-bottom-content {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-</style>

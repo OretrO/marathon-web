@@ -6,22 +6,18 @@ use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\UserProfileController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LikeController;
-use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Article;
 
 
+// Page d'accueil
 Route::get('/', [AccueilController::class, 'index'])->name("accueil");
 Route::get('/article/{id}', [AccueilController::class, 'show'])->name("article.detail");
 
 Route::get('/contact', function () {
     return view('contact');
 })->name("contact");
-
-Route::get('/test-vite', function () {
-    return view('test-vite');
-})->name("test-vite");
 
 Route::get('/home', [HomeController::class, 'index'])
     ->middleware('auth') // On protège la route ici

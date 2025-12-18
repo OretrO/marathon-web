@@ -1,0 +1,173 @@
+/* ========================================
+   Styles déplacés des fichiers Blade
+   Pour validation W3C HTML
+======================================== */
+
+/* ========== NAVBAR ========== */
+.navbar-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-add-btn {
+    background: var(--accent-orange, #ec510e) !important;
+    border-radius: 4px !important;
+    padding: 8px 16px !important;
+    color: white !important;
+}
+
+.navbar-add-btn:hover {
+    background: var(--accent-orange, #94340a) !important;
+}
+
+@media (max-width: 1024px) {
+    .navbar-menu-icon {
+        display: flex;
+    }
+    
+    .navbar-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: linear-gradient(180deg, #4060b4 0%, #2818a3 100%);
+        flex-direction: column;
+        padding: 1rem;
+        gap: 0.5rem;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    
+    .navbar-menu.active {
+        display: flex;
+    }
+    
+    .navbar-search {
+        order: -1;
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* ========== CARD ARTICLE ========== */
+.article-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--blues-soft, #93c5fd);
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.article-tag:hover {
+    background: var(--blues-medium, #2563eb);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.article-tag svg {
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.article-tag:hover svg {
+    opacity: 1;
+}
+
+.article-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.article-meta-item svg {
+    color: var(--accent-orange, #ff6b35);
+}
+
+.article-btn-detail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.article-btn-detail svg {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.article-btn-detail:hover svg {
+    transform: translateX(4px);
+}
+
+.article-likes-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    background: rgba(15, 39, 68, 0.6);
+    border-radius: 16px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--blues-soft, #93c5fd);
+}
+
+.article-likes-badge:hover {
+    background: rgba(26, 68, 128, 0.8);
+    border-color: var(--blues-light, #3b82f6);
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.25);
+    transform: scale(1.02);
+}
+
+.article-likes-badge .icon-like {
+    color: var(--blues-bright, #60a5fa);
+}
+
+.article-likes-badge .icon-dislike {
+    color: var(--accent-orange-light, #ff8c5a);
+}
+
+.like-count-card,
+.dislike-count-card {
+    min-width: 1rem;
+    text-align: center;
+}
+
+/* ========== FOOTER ========== */
+.footer-social {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.footer-social a {
+    color: var(--text-secondary, #8b949e);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.footer-social a:hover {
+    color: var(--accent-orange, #ff6b35);
+    transform: translateY(-3px);
+}
+
+/* ========== LAYOUT ========== */
+.main-content {
+    animation: fadeInUp 0.5s ease-out;
+}

@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
-    @vite(["resources/css/normalize.css", "resources/css/app.css", "resources/css/articles.css", "resources/js/app.js"])
+    @vite(["resources/css/normalize.css", "resources/css/app.css", "resources/js/app.js"])
 </head>
 <body>
     @include('components.navbar')
