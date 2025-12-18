@@ -98,6 +98,7 @@
                         </div>
                         <div class="audio-time">
                             <span id="current-time-{{ $article->id }}">0:00</span>
+                            <span class="audio-time-separator"> - </span>
                             <span id="duration-{{ $article->id }}">0:00</span>
                         </div>
                     </div>
