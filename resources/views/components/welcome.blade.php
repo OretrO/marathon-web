@@ -14,28 +14,23 @@
         </div>
     </div>
     <div class="welcome-features">
-        <div class="feature">
+        <a href="{{ route('articles.index') }}" class="feature" style="text-decoration: none; color: inherit;">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
             </svg>
             <span>Articles</span>
-        </div>
-        <div class="feature">
+        </a>
+        <a href="{{ route('wiki') }}" class="feature" style="text-decoration: none; color: inherit;">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M3 12h18"></path>
+                <path d="M3 6h18"></path>
+                <path d="M3 18h18"></path>
+                <circle cx="5.5" cy="12" r="1"></circle>
+                <circle cx="5.5" cy="6" r="1"></circle>
+                <circle cx="5.5" cy="18" r="1"></circle>
             </svg>
-            <span>Audio</span>
-        </div>
-        <div class="feature">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
-            <span>Communauté</span>
-        </div>
+            <span>Wiki</span>
+        </a>
     </div>
 </div>

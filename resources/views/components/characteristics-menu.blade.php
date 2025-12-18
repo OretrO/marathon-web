@@ -2,13 +2,18 @@
 use Illuminate\Support\Facades\Schema;
 use App\Models\Rythme;
 use App\Models\Accessibilite;
+use App\Models\Conclusion;
 $rythmes = collect();
 $accessibilites = collect();
+$conclusions = collect();
 if (Schema::hasTable('rythmes')) {
     $rythmes = Rythme::orderBy('texte')->get();
 }
 if (Schema::hasTable('accessibilites')) {
     $accessibilites = Accessibilite::orderBy('texte')->get();
+}
+if (Schema::hasTable('conclusions')) {
+    $conclusions = Conclusion::orderBy('texte')->get();
 }
 @endphp
 
@@ -64,6 +69,32 @@ if (Schema::hasTable('accessibilites')) {
                 </li>
             @empty
                 <li class="empty-state">Aucune accessibilité disponible</li>
+            @endforelse
+        </ul>
+    </div>
+
+    <!-- Dropdown Conclusions -->
+    <div class="characteristics-group" id="conclusions-dropdown">
+        <div class="characteristics-label" onclick="toggleDropdown('conclusions-dropdown')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9 12l2 2 4-4"></path>
+            </svg>
+            <strong>Conclusions</strong>
+        </div>
+        <ul>
+            @forelse($conclusions as $c)
+                <li>
+                    <a href="{{ route('conclusions.show', $c->id) }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M9 12l2 2 4-4"></path>
+                        </svg>
+                        {{ $c->texte }}
+                    </a>
+                </li>
+            @empty
+                <li class="empty-state">Aucune conclusion disponible</li>
             @endforelse
         </ul>
     </div>

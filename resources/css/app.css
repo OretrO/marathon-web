@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 @import 'components.css';
 @import 'articles.css';
@@ -1955,3 +1954,61 @@ textarea.form-control {
 .glow-blue {
     box-shadow: 0 0 30px rgba(45, 90, 135, 0.3);
 }
+
+/* ========== NAVBAR NOTIFICATION BADGE ========== */
+.navbar-notification-badge {
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    background: var(--accent-orange);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border: 2px solid var(--dark-bg);
+    animation: pulse-notification 2s ease-in-out infinite;
+}
+
+@keyframes pulse-notification {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(255, 107, 53, 0);
+    }
+}
+
+/* ========== NAVBAR NOTIFICATION BELL ========== */
+.navbar-notification-bell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--glass-light);
+    border: 1px solid var(--dark-border);
+    color: var(--text-secondary);
+    transition: var(--transition-base);
+    position: relative;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.navbar-notification-bell:hover {
+    background: var(--glass-medium);
+    border-color: var(--accent-orange);
+    color: var(--accent-orange);
+    transform: scale(1.1);
+}
+
+.navbar-notification-bell svg {
+    width: 20px;
+    height: 20px;
+}
+

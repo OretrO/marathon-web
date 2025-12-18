@@ -62,7 +62,7 @@
             <div class="article-meta">
                 <span>Publié le {{ $article->created_at->format('d/m/Y') }}</span>
                 @if($article->editeur)
-                    <span>Par {{ $article->editeur->name }}</span>
+                    <span>Par <a href="{{ route('users.show', $article->editeur->id) }}" style="color: inherit; text-decoration: none; font-weight: 600; transition: color 0.2s ease;" onmouseover="this.style.color='var(--accent-orange)'" onmouseout="this.style.color='inherit'">{{ $article->editeur->name }}</a></span>
                 @endif
             </div>
 

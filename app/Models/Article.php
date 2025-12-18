@@ -6,7 +6,33 @@ use Illuminate\Database\Eloquent\Model;
 
 class Article extends Model
 {
-    protected $guarded = [];
+    /**
+     * Les attributs qui peuvent être assignés en masse.
+     * Sécurité: liste blanche explicite au lieu de $guarded = []
+     */
+    protected $fillable = [
+        'titre',
+        'resume',
+        'texte',
+        'image',
+        'media',
+        'rythme_id',
+        'accessibilite_id',
+        'conclusion_id',
+        'user_id',
+        'en_ligne',
+        'nb_vues',
+    ];
+
+    /**
+     * Les attributs qui doivent être castés.
+     */
+    protected $casts = [
+        'en_ligne' => 'boolean',
+        'nb_vues' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
 
     public function editeur() {
         return $this->belongsTo(User::class, "user_id");
@@ -36,6 +62,5 @@ class Article extends Model
     public function rythme() {
         return $this->belongsTo(Rythme::class);
     }
-
 
 }

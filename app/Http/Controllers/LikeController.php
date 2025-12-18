@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Article;
 use App\Models\Like;
 use App\Models\User;
+use App\Notifications\ArticleLiked;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -13,21 +14,31 @@ class LikeController extends Controller
     /**
      * Toggle like/dislike sur un article
      * Si l'utilisateur a déjà voté avec la même nature → supprimer
-     * Si l'utilisateur a votéavec une nature différente → modifier
+     * Si l'utilisateur a voté avec une nature différente → modifier
      * Si l'utilisateur n'a pas voté → créer
      */
     public function toggle(Request $request, Article $article)
     {
         $user = auth()->user();
         if (!$user) {
-            return response()->json(['error' => 'Unauthorized'], 401);
+            return response()->json(['error' => 'Vous devez être connecté pour voter.'], 401);
         }
 
-        // Récupérer la valeur nature (1 = like, 0 = dislike)
-        $nature = (int) $request->input('nature', 0);
-        if (!in_array($nature, [0, 1])) {
-            return response()->json(['error' => 'Invalid nature'], 400);
+        // Vérifier que l'article est publié
+        if (!$article->en_ligne) {
+            return response()->json(['error' => 'Vous ne pouvez pas voter sur un article non publié.'], 403);
         }
+
+        // Valider la nature du vote
+        $validated = $request->validate([
+            'nature' => 'required|integer|in:0,1',
+        ], [
+            'nature.required' => 'Le type de vote est obligatoire.',
+            'nature.integer' => 'Le type de vote doit être un nombre.',
+            'nature.in' => 'Le type de vote doit être 0 (dislike) ou 1 (like).',
+        ]);
+
+        $nature = (int) $validated['nature'];
 
         // Vérifier si l'utilisateur a déjà un vote
         $existingLike = Like::where('user_id', $user->id)
@@ -40,14 +51,10 @@ class LikeController extends Controller
 
             // Même vote = supprimer
             if ($existingNature === $nature) {
-                DB::table('likes')->where('article_id', $article->id)
-                    ->where('user_id', $user->id)
-                    ->delete();
+                $existingLike->delete();
             } else {
                 // Vote différent = modifier
-                DB::table('likes')->where('article_id', $article->id)
-                    ->where('user_id', $user->id)
-                    ->update(['nature' => $nature]);
+                $existingLike->update(['nature' => $nature]);
             }
         } else {
             // Pas de vote = créer
@@ -56,6 +63,11 @@ class LikeController extends Controller
                 'article_id' => $article->id,
                 'nature' => $nature,
             ]);
+
+            // Envoyer une notification à l'auteur si ce n'est pas lui qui like
+            if ($article->user_id !== $user->id) {
+                $article->editeur->notify(new ArticleLiked($article, $user));
+            }
         }
 
         // Récupérer les compteurs à jour

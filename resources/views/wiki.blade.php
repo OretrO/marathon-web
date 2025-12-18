@@ -49,12 +49,12 @@
                         <li class="member-item">
                             <span class="member-name">Theo Strobbe</span>
                             <span class="member-separator">:</span>
-                            <span class="member-role">Développeur Frontend</span>
+                            <span class="member-role">Développeur Backend</span>
                         </li>
                         <li class="member-item">
                             <span class="member-name">Leo Regniez</span>
                             <span class="member-separator">:</span>
-                            <span class="member-role">Développeur Frontend</span>
+                            <span class="member-role">Développeur Full-Stack</span>
                         </li>
                     </ul>
                 </div>
@@ -73,12 +73,12 @@
                     </h3>
                     <ul class="members-list">
                         <li class="member-item">
-                            <span class="member-name">gwendal_lemaire</span>
+                            <span class="member-name">Lemaire Gwendael</span>
                             <span class="member-separator">:</span>
                             <span class="member-role">Designer , Developpeur Front</span>
                         </li>
                         <li class="member-item">
-                            <span class="member-name">qays_mouton</span>
+                            <span class="member-name">Mouton Qays</span>
                             <span class="member-separator">:</span>
                             <span class="member-role">Designer , gestionnaire media </span>
                         </li>
