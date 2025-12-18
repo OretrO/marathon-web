@@ -37,17 +37,22 @@
                     </h3>
                     <ul class="members-list">
                         <li class="member-item">
-                            <span class="member-name">Nom Prénom 1</span>
+                            <span class="member-name">Tristan Bras</span>
                             <span class="member-separator">:</span>
                             <span class="member-role">Développeur Full-Stack</span>
                         </li>
                         <li class="member-item">
-                            <span class="member-name">Nom Prénom 2</span>
+                            <span class="member-name">Nathan Plouvin</span>
                             <span class="member-separator">:</span>
-                            <span class="member-role">Développeur Backend</span>
+                            <span class="member-role">Développeur Backend , validateur</span>
                         </li>
                         <li class="member-item">
-                            <span class="member-name">Nom Prénom 3</span>
+                            <span class="member-name">Theo Strobbe</span>
+                            <span class="member-separator">:</span>
+                            <span class="member-role">Développeur Frontend</span>
+                        </li>
+                        <li class="member-item">
+                            <span class="member-name">Leo Regniez</span>
                             <span class="member-separator">:</span>
                             <span class="member-role">Développeur Frontend</span>
                         </li>
@@ -68,19 +73,14 @@
                     </h3>
                     <ul class="members-list">
                         <li class="member-item">
-                            <span class="member-name">Nom Prénom 4</span>
+                            <span class="member-name">gwendal_lemaire</span>
                             <span class="member-separator">:</span>
-                            <span class="member-role">Designer UI/UX</span>
+                            <span class="member-role">Designer , Developpeur Front</span>
                         </li>
                         <li class="member-item">
-                            <span class="member-name">Nom Prénom 5</span>
+                            <span class="member-name">qays_mouton</span>
                             <span class="member-separator">:</span>
-                            <span class="member-role">Chef de Projet</span>
-                        </li>
-                        <li class="member-item">
-                            <span class="member-name">Nom Prénom 6</span>
-                            <span class="member-separator">:</span>
-                            <span class="member-role">Designer Graphique</span>
+                            <span class="member-role">Designer , gestionnaire media </span>
                         </li>
                     </ul>
                 </div>
@@ -98,73 +98,23 @@
             </div>
 
             <div class="videos-content">
-                <p class="section-description">Découvrez les vidéos de présentation et tutoriels du projet.</p>
+                <p class="section-description">Découvrez la vidéo de présentation du projet.</p>
 
-                <div class="videos-grid">
-                    <!-- Vidéo 1 -->
+                <div class="videos-grid" style="grid-template-columns: 1fr; max-width: 800px; margin: 0 auto;">
+                    <!-- Vidéo Unique -->
                     <div class="video-card">
                         <div class="video-thumbnail">
-                            <iframe
-                                width="100%"
-                                height="315"
-                                src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-                                title="Vidéo de présentation"
-                                frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen>
-                            </iframe>
+                            <video width="100%" height="100%" controls>
+                                <source src="{{ asset('documents/groupe-10.mov') }}" type="video/mp4">
+                                <source src="{{ asset('documents/groupe-10.mov') }}" type="video/quicktime">
+                                Votre navigateur ne supporte pas la lecture de vidéos.
+                            </video>
                         </div>
                         <div class="video-info">
                             <h3>Présentation du Projet</h3>
                             <p>Une introduction complète au projet Blues & Boy's et ses fonctionnalités.</p>
                         </div>
                     </div>
-
-                    <!-- Vidéo 2 -->
-                    <div class="video-card">
-                        <div class="video-thumbnail">
-                            <iframe
-                                width="100%"
-                                height="315"
-                                src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-                                title="Tutoriel d'utilisation"
-                                frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen>
-                            </iframe>
-                        </div>
-                        <div class="video-info">
-                            <h3>Guide d'Utilisation</h3>
-                            <p>Comment utiliser l'application et toutes ses fonctionnalités.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Formulaire pour ajouter une vidéo -->
-                <div class="add-video-section">
-                    <h3>Ajouter une Vidéo</h3>
-                    <form class="add-video-form" method="POST" action="#">
-                        @csrf
-                        <div class="form-group">
-                            <label for="video-title">Titre de la vidéo</label>
-                            <input type="text" id="video-title" name="title" placeholder="Entrez le titre" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="video-url">URL de la vidéo (YouTube, Vimeo, etc.)</label>
-                            <input type="url" id="video-url" name="url" placeholder="https://www.youtube.com/watch?v=..." required>
-                        </div>
-                        <div class="form-group">
-                            <label for="video-description">Description</label>
-                            <textarea id="video-description" name="description" rows="4" placeholder="Décrivez la vidéo..."></textarea>
-                        </div>
-                        <button type="submit" class="btn-submit">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="12" y1="5" x2="12" y2="19"></line>
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                            </svg>
-                            Ajouter la Vidéo
-                        </button>
-                    </form>
                 </div>
             </div>
         </section>
@@ -183,98 +133,108 @@
             </div>
 
             <div class="documents-content">
-                <p class="section-description">Accédez à tous les documents techniques et la documentation du projet.</p>
+                <p class="section-description">Accédez à tous les documents techniques (PDF) du projet.</p>
 
                 <div class="documents-grid">
-                    <!-- Document 1 -->
+                    <!-- Document 1: Articles sur le Blues -->
                     <div class="document-card">
                         <div class="document-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                                 <polyline points="14 2 14 8 20 8"></polyline>
+                                <path d="M12 18v-6"></path>
+                                <path d="M9 15l3 3 3-3"></path>
                             </svg>
                         </div>
                         <div class="document-info">
-                            <h3>Cahier des Charges</h3>
-                            <p class="document-meta">PDF • 2.5 MB • Dernière modification: 01/12/2025</p>
-                            <p>Document détaillant les spécifications et exigences du projet.</p>
-                            <a href="#" class="btn-download">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                                </svg>
-                                Télécharger
-                            </a>
+                            <h3>Articles sur le Blues</h3>
+                            <p class="document-meta">PDF • Document de recherche</p>
+                            <p>Recueil d'articles et d'informations sur l'histoire et la culture du Blues.</p>
+                            <div class="document-actions">
+                                <a href="{{ asset('documents/Articles sur le Blues.pdf') }}" class="btn-visualize" target="_blank">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    Visualiser
+                                </a>
+                                <a href="{{ asset('documents/Articles sur le Blues.pdf') }}" class="btn-download" download>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                    Télécharger
+                                </a>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Document 2 -->
+                    <!-- Document 2: Figma maquette -->
                     <div class="document-card">
                         <div class="document-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                                 <polyline points="14 2 14 8 20 8"></polyline>
+                                <path d="M12 18v-6"></path>
+                                <path d="M9 15l3 3 3-3"></path>
                             </svg>
                         </div>
                         <div class="document-info">
-                            <h3>Documentation Technique</h3>
-                            <p class="document-meta">PDF • 1.8 MB • Dernière modification: 10/12/2025</p>
-                            <p>Guide technique complet de l'architecture et des fonctionnalités.</p>
-                            <a href="#" class="btn-download">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                                </svg>
-                                Télécharger
-                            </a>
+                            <h3>Figma Maquette</h3>
+                            <p class="document-meta">PDF • Design UI/UX</p>
+                            <p>Maquettes graphiques et prototypes de l'interface utilisateur du projet.</p>
+                            <div class="document-actions">
+                                <a href="{{ asset('documents/Figma maquette.pdf') }}" class="btn-visualize" target="_blank">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    Visualiser
+                                </a>
+                                <a href="{{ asset('documents/Figma maquette.pdf') }}" class="btn-download" download>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                    Télécharger
+                                </a>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Document 3 -->
+                    <!-- Document 3: Moodboard & Logo -->
                     <div class="document-card">
                         <div class="document-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                                 <polyline points="14 2 14 8 20 8"></polyline>
+                                <path d="M12 18v-6"></path>
+                                <path d="M9 15l3 3 3-3"></path>
                             </svg>
                         </div>
                         <div class="document-info">
-                            <h3>Guide d'Installation</h3>
-                            <p class="document-meta">PDF • 1.2 MB • Dernière modification: 15/12/2025</p>
-                            <p>Instructions pas à pas pour installer et configurer le projet.</p>
-                            <a href="#" class="btn-download">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                                </svg>
-                                Télécharger
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Document 4 -->
-                    <div class="document-card">
-                        <div class="document-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                <polyline points="14 2 14 8 20 8"></polyline>
-                            </svg>
-                        </div>
-                        <div class="document-info">
-                            <h3>Rapport de Projet</h3>
-                            <p class="document-meta">PDF • 3.1 MB • Dernière modification: 18/12/2025</p>
-                            <p>Rapport complet sur le déroulement et les résultats du projet.</p>
-                            <a href="#" class="btn-download">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                                </svg>
-                                Télécharger
-                            </a>
+                            <h3>Moodboard & Logo</h3>
+                            <p class="document-meta">PDF • Identité Visuelle</p>
+                            <p>Planche de tendances et charte graphique incluant le logo du projet.</p>
+                            <div class="document-actions">
+                                <a href="{{ asset('documents/Moodboard & Logo.pdf') }}" class="btn-visualize" target="_blank">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    Visualiser
+                                </a>
+                                <a href="{{ asset('documents/Moodboard & Logo.pdf') }}" class="btn-download" download>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                    Télécharger
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -468,76 +428,6 @@
             line-height: 1.6;
         }
 
-        /* Formulaire Ajout Vidéo */
-        .add-video-section {
-            background: rgba(10, 22, 40, 0.6);
-            padding: 2rem;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 111, 15, 0.2);
-        }
-
-        .add-video-section h3 {
-            color: var(--accent-orange);
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .add-video-form {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .form-group label {
-            color: var(--text-primary);
-            font-weight: 500;
-            font-size: 1rem;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            background: rgba(23, 42, 69, 0.5);
-            border: 1px solid rgba(255, 111, 15, 0.2);
-            border-radius: 8px;
-            padding: 0.875rem;
-            color: var(--text-primary);
-            font-size: 1rem;
-            transition: border-color 0.3s;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--accent-orange);
-        }
-
-        .btn-submit {
-            background: var(--accent-orange);
-            color: white;
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            transition: background 0.3s, transform 0.2s;
-            align-self: flex-start;
-        }
-
-        .btn-submit:hover {
-            background: #d66000;
-            transform: scale(1.05);
-        }
 
         /* Documents Section */
         .documents-grid {
@@ -586,6 +476,31 @@
             color: var(--text-secondary);
             line-height: 1.6;
             margin-bottom: 1rem;
+        }
+
+        .document-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-visualize {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1.25rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-visualize:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
         }
 
         .btn-download {
