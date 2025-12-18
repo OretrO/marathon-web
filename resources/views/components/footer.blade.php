@@ -125,11 +125,7 @@
                         <circle cx="12" cy="12" r="10"></circle>
                         <path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94"></path>
                     </svg>
-                    © 2025 Blues & Boy's. Tous droits réservés. Fait avec 
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#e65100" stroke="#e65100" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 4px; vertical-align: middle;">
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                    </svg>
-                    pour le Blues
+                    © 2025 Blues & Boy's. Tous droits réservés. Fait pour le Blues
                 </p>
             </div>
         </div>

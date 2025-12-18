@@ -60,6 +60,11 @@
                     @include('components.card-article', ['article' => $article])
                 @endforeach
             </div>
+
+            <!-- Pagination -->
+            <div class="pagination-wrapper">
+                {{ $articles->links() }}
+            </div>
         @else
             <div class="bb-empty-state animate-fade-in-up">
                 <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="bb-empty-state__icon">
