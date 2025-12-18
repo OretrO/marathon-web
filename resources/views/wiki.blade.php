@@ -105,8 +105,8 @@
                     <div class="video-card">
                         <div class="video-thumbnail">
                             <video width="100%" height="100%" controls>
-                                <source src="{{ asset('documents/groupe-10.mov') }}" type="video/mp4">
-                                <source src="{{ asset('documents/groupe-10.mov') }}" type="video/quicktime">
+                                <source src="{{ asset('documents/Equipe_10.mp4') }}" type="video/mp4">
+                                <source src="{{ asset('documents/Equipe_10.mp4') }}" type="video/quicktime">
                                 Votre navigateur ne supporte pas la lecture de vidéos.
                             </video>
                         </div>
