@@ -30,7 +30,7 @@ class BluesArticlesSeeder extends Seeder
                 'image' => '/images/assets_blues_articles/blues-article-2.avif',
                 'media' => '/images/assets_blues_articles/blues-audio-2.mp3',
                 'en_ligne' => 1,
-                'nb_vues' => 643,
+                'nb_vues' => 243,
                 'user_id' => 1,
                 'rythme_id' => 2,
                 'accessibilite_id' => 2,
@@ -43,7 +43,7 @@ class BluesArticlesSeeder extends Seeder
                 'image' => '/images/assets_blues_articles/blues-article-3.avif',
                 'media' => '/images/assets_blues_articles/blues-audio-3.mp3',
                 'en_ligne' => 1,
-                'nb_vues' => 589,
+                'nb_vues' => 189,
                 'user_id' => 1,
                 'rythme_id' => 3,
                 'accessibilite_id' => 2,
@@ -56,7 +56,7 @@ class BluesArticlesSeeder extends Seeder
                 'image' => '/images/assets_blues_articles/blues-article-4.avif',
                 'media' => '/images/assets_blues_articles/blues-audio-4.mp3',
                 'en_ligne' => 1,
-                'nb_vues' => 497,
+                'nb_vues' => 127,
                 'user_id' => 1,
                 'rythme_id' => 1,
                 'accessibilite_id' => 1,
@@ -69,3 +69,4 @@ class BluesArticlesSeeder extends Seeder
         }
     }
 }
+

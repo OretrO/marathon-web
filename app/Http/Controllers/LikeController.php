@@ -51,14 +51,21 @@ class LikeController extends Controller
 
             // Même vote = supprimer
             if ($existingNature === $nature) {
-                $existingLike->delete();
+                // Utiliser une requête directe car la table pivot n'a pas de clé primaire
+                DB::table('likes')
+                    ->where('user_id', $user->id)
+                    ->where('article_id', $article->id)
+                    ->delete();
             } else {
-                // Vote différent = modifier
-                $existingLike->update(['nature' => $nature]);
+                // Vote différent = modifier avec une requête directe
+                DB::table('likes')
+                    ->where('user_id', $user->id)
+                    ->where('article_id', $article->id)
+                    ->update(['nature' => $nature]);
             }
         } else {
             // Pas de vote = créer
-            Like::create([
+            DB::table('likes')->insert([
                 'user_id' => $user->id,
                 'article_id' => $article->id,
                 'nature' => $nature,
